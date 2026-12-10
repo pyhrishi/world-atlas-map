@@ -531,6 +531,12 @@ body.locked{overflow:hidden}
 .offl .btn:disabled{opacity:.55;cursor:default}
 .offbadge{position:fixed;z-index:60;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#2a2118ee;border:1px solid #6b4a20;color:#ffcf8a;backdrop-filter:blur(12px)}
 .offbadge[hidden]{display:none}
+
+.xpill{height:42px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;transition:background .2s,transform .15s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.xpill svg.i{width:18px;height:18px}.xpill:hover{background:var(--s3)}.xpill:active{transform:scale(.95)}
+.xpill[data-ex=exg] svg.i{color:var(--acc)}
+.top-tools{flex-wrap:wrap}
+@media(min-width:900px){.xpill{pointer-events:auto}}
 </style>
 </head>
 <body>
@@ -663,11 +669,10 @@ body.locked{overflow:hidden}
 <section class="hero" id="hero">
  <div class="top">
   <div><h1>15,000 places<br><em>to see on Earth</em></h1><p class="lede" id="lede">Spin the globe and tap a country. Brighter countries hold more places.</p></div>
-  <div class="top-tools"><div class="stats" id="stats"></div><button class="refresh-btn" id="hardRefresh" type="button" aria-label="Clear app cache and refresh" title="Clear app cache and refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg></button><button class="refresh-btn" id="signOut" type="button" aria-label="Sign out" title="Sign out"><svg class="i"><use href="#i-log-out"/></svg></button></div>
+  <div class="top-tools"><div class="stats" id="stats"></div><button class="xpill" data-ex="exg" type="button" aria-label="Go next"><svg class="i"><use href="#i-compass"/></svg>Go next</button><button class="xpill" data-ex="exc" type="button" aria-label="Collections"><svg class="i"><use href="#i-layers"/></svg>Collections</button><button class="refresh-btn" id="hardRefresh" type="button" aria-label="Clear app cache and refresh" title="Clear app cache and refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg></button><button class="refresh-btn" id="signOut" type="button" aria-label="Sign out" title="Sign out"><svg class="i"><use href="#i-log-out"/></svg></button></div>
  </div>
  <div class="globe" id="gwrap"><canvas id="globe" aria-label="Interactive globe. Drag to spin, tap a country to filter."></canvas><div class="tip" id="tip"></div>
-  <div class="gdock" id="gdock"><button data-ex="exg" aria-label="Go next"><svg class="i"><use href="#i-compass"/></svg><span>Go next</span></button><button data-ex="exl" aria-label="Long weekends"><svg class="i"><use href="#i-calendar"/></svg><span>Weekends</span></button><button data-ex="exc" aria-label="Collections"><svg class="i"><use href="#i-layers"/></svg><span>Collections</span></button></div>
-  <div class="gctl"><button id="zin" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><button id="greset" aria-label="Reset globe"><svg class="i"><use href="#i-rotate-ccw"/></svg></button></div>
+    <div class="gctl"><button id="zin" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><button id="greset" aria-label="Reset globe"><svg class="i"><use href="#i-rotate-ccw"/></svg></button></div>
  </div>
  <div class="under">
   <div class="pill" id="pill"><svg class="i"><use href="#i-map-pinned"/></svg><b id="pn"></b><span id="pc"></span><button id="pv" aria-label="Show the list" style="background:var(--acc);color:#1a0f0c"><svg class="i"><use href="#i-arrow-down"/></svg></button><button id="px" aria-label="Clear country"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -1257,7 +1262,7 @@ $('offb').onclick=async()=>{if(offBusy)return;offBusy=true;const w=P.filter(p=>m
 $('ts').addEventListener('toggle',offUI);new MutationObserver(offUI).observe($('ts'),{attributes:true,attributeFilter:['open']});
 const netUI=()=>{$('offbadge').hidden=navigator.onLine;document.documentElement.classList.toggle('offline',!navigator.onLine);offUI()};addEventListener('online',netUI);addEventListener('offline',netUI);netUI();
 /* ---------- expandable logos ---------- */
-document.querySelectorAll('#gdock button').forEach(b=>b.onclick=()=>{const d=$(b.dataset.ex);if(!d)return;if(b.dataset.ex==='exg')try{gnRender()}catch(e){}d.removeAttribute('data-go');d.showModal();const r=d.getBoundingClientRect(),q=b.getBoundingClientRect();d.style.setProperty('--ox',(q.left+q.width/2-r.left)+'px');d.style.setProperty('--oy',(q.top+q.height/2-r.top)+'px');d.setAttribute('data-go','1');buzz()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.ex);if(!d)return;if(b.dataset.ex==='exg')try{gnRender()}catch(e){}d.removeAttribute('data-go');d.showModal();const r=d.getBoundingClientRect(),q=b.getBoundingClientRect();d.style.setProperty('--ox',(q.left+q.width/2-r.left)+'px');d.style.setProperty('--oy',(q.top+q.height/2-r.top)+'px');d.setAttribute('data-go','1');buzz()});
 document.querySelectorAll('.ex').forEach(d=>{d.addEventListener('close',()=>d.removeAttribute('data-go'));d.addEventListener('click',e=>{if(d.id!=='exg'&&e.target.closest('.col,.lw,.lws button,.lws [data-id]'))setTimeout(()=>d.close(),60)})});
 /* cinematic place page helpers */
 function tintFrom(u,p){try{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{if(cur!==p)return;const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let R=0,G=0,B=0,W=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,w=.15+sat*sat*3+(mx>60&&mx<235?.3:0);R+=r*w;G+=g*w;B+=b*w;W+=w}if(!W)return;R/=W;G/=W;B/=W;const mx=Math.max(R,G,B),mn=Math.min(R,G,B);let h=0,l=(mx+mn)/510,sat=mx===mn?0:(mx-mn)/(255-Math.abs(mx+mn-255));const dl=mx-mn;if(dl){h=mx===R?((G-B)/dl)%6:mx===G?(B-R)/dl+2:(R-G)/dl+4;h=Math.round(h*60);if(h<0)h+=360}sat=Math.max(.5,Math.min(.85,sat));l=Math.max(.58,Math.min(.68,l+.18));$('dd').style.setProperty('--tc',`hsl(${h} ${Math.round(sat*100)}% ${Math.round(l*100)}%)`)}catch(e){}};im.src=u}catch(e){}}
