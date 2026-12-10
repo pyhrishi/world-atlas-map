@@ -495,6 +495,42 @@ body.locked{overflow:hidden}
 #dd .x:focus:not(:focus-visible),#dd:focus,#fs .x:focus:not(:focus-visible){outline:0}
 .card{transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s}
 .card:active{transform:scale(.97)}
+
+/* ===== gallery, transitions, dock, offline ===== */
+#dd .pc{view-transition-name:pl}
+::view-transition-group(pl){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.85,.2,1);z-index:10}
+::view-transition-old(pl),::view-transition-new(pl){height:100%;object-fit:cover;overflow:clip}
+#dd.vt[open]{animation:none}
+#dd .pc.gl::before{display:none}
+#dd .pc::after,#dd .pc.hp::after{z-index:2;pointer-events:none}
+.gal{position:absolute;inset:0;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.gal::-webkit-scrollbar{display:none}
+.gs{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden}
+.gs img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 22s ease-in-out infinite alternate;-webkit-user-drag:none}
+.gdots{position:absolute;z-index:3;left:0;right:0;top:max(20px,calc(env(safe-area-inset-top) + 8px));display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gdots i{width:6px;height:6px;border-radius:3px;background:#ffffff66;transition:width .3s cubic-bezier(.2,.9,.2,1),background .3s}
+.gdots i.on{width:20px;background:#fff}
+.gsrc{position:absolute;z-index:3;left:16px;top:max(14px,env(safe-area-inset-top));height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:12px;color:#fffd;text-decoration:none;background:#0b0c0e66;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff2e}
+.gdock{position:absolute;left:max(16px,4vw);bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.gdock button{width:56px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--mute);font:500 10px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gdock button svg.i{box-sizing:content-box;width:22px;height:22px;padding:13px;border-radius:50%;background:linear-gradient(160deg,#ffffff1c,#ffffff0a);border:1px solid #ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:inset 0 1px 0 #ffffff26,0 8px 22px #0006;transition:transform .2s cubic-bezier(.2,.9,.2,1),border-color .2s}
+.gdock button:active svg.i{transform:scale(.9)}
+.gdock button:hover svg.i{border-color:var(--acc)}
+.gdock button:nth-child(1) svg.i{color:var(--acc)}
+@media(max-width:640px){.gdock{bottom:8px;left:12px}.gdock button{width:52px}.gdock button svg.i{padding:11px}}
+@media(min-width:900px){.gdock{bottom:110px}}
+.ex{--ox:50%;--oy:100%;transform-origin:var(--ox) var(--oy)}
+.ex[data-go]{animation:exIn .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes exIn{from{opacity:0;transform:scale(.12);border-radius:48px}60%{opacity:1}to{opacity:1;transform:none}}
+.ex .sec-h{margin:0 0 10px}.ex .sec-h h2{display:none}.ex .gn{margin:0}
+.ex .cols{flex-wrap:wrap;overflow:visible}.ex .col{width:calc(50% - 5px)}
+.ex .lws{flex-wrap:wrap;overflow:visible}
+.offl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 20px 8px;padding:12px 14px;border-radius:18px;background:var(--s2);border:1px solid var(--line)}
+.offl b{display:block;font-size:14px}.offl span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.offl .btn{flex:none;min-height:40px;padding:0 14px;font-size:13px;white-space:nowrap}
+.offl .btn:disabled{opacity:.55;cursor:default}
+.offbadge{position:fixed;z-index:60;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#2a2118ee;border:1px solid #6b4a20;color:#ffcf8a;backdrop-filter:blur(12px)}
+.offbadge[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -630,6 +666,7 @@ body.locked{overflow:hidden}
   <div class="top-tools"><div class="stats" id="stats"></div><button class="refresh-btn" id="hardRefresh" type="button" aria-label="Clear app cache and refresh" title="Clear app cache and refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg></button><button class="refresh-btn" id="signOut" type="button" aria-label="Sign out" title="Sign out"><svg class="i"><use href="#i-log-out"/></svg></button></div>
  </div>
  <div class="globe" id="gwrap"><canvas id="globe" aria-label="Interactive globe. Drag to spin, tap a country to filter."></canvas><div class="tip" id="tip"></div>
+  <div class="gdock" id="gdock"><button data-ex="exg" aria-label="Go next"><svg class="i"><use href="#i-compass"/></svg><span>Go next</span></button><button data-ex="exl" aria-label="Long weekends"><svg class="i"><use href="#i-calendar"/></svg><span>Weekends</span></button><button data-ex="exc" aria-label="Collections"><svg class="i"><use href="#i-layers"/></svg><span>Collections</span></button></div>
   <div class="gctl"><button id="zin" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><button id="greset" aria-label="Reset globe"><svg class="i"><use href="#i-rotate-ccw"/></svg></button></div>
  </div>
  <div class="under">
@@ -640,16 +677,13 @@ body.locked{overflow:hidden}
 </section>
 
 <div class="wrap">
- <section class="gn" id="gn"><div class="sec-h"><h2>Go next</h2><p id="gns">In season now, nearest first</p></div><div class="gnl" id="gnl"></div></section>
- <section class="gn" id="lwsec"><div class="sec-h"><h2>Long weekends</h2><p>Tap one for places that fit the days and the season</p></div><div class="lws" id="lws"></div><p class="gnx">Expected Karnataka holiday dates. The official 2027 list isn't out yet, so check before booking.</p></section>
- <div class="sec-h"><h2>Collections</h2><p>Tap one to filter the list and the globe</p></div>
- <div class="cols" id="cols"></div>
  <div class="lhead"><div class="lhead-main"><div><h2 id="lt">All places</h2><p id="ls"></p></div><div class="view-group inline-view" role="group" aria-label="Destination layout"><button type="button" data-view="grid" aria-pressed="true">Cards</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div><div class="chips-on" id="active"></div><div class="chips csub" id="csub"></div></div>
  <div class="cband" id="cband"></div>
  <div class="qchips" id="qc"></div>
  <main id="list"><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div></main>
 </div>
 
+<div class="offbadge" id="offbadge" hidden>Offline · showing saved places</div>
 <header class="tbar" id="tbar"><button id="tback" aria-label="Back to globe"><canvas id="mini" width="68" height="68"></canvas><span style="display:block"><b id="tbt">All places</b><span id="tbs"></span></span></button></header>
 <div class="sug" id="sug" role="listbox"></div>
 <div class="qa" id="qa"></div>
@@ -684,7 +718,7 @@ body.locked{overflow:hidden}
  <div class="sf"><button class="btn" id="mclear">Any time</button><button class="btn pri" data-close id="mshow">Show places</button></div>
 </dialog>
 
-<dialog class="sheet" id="ts" aria-labelledby="tsh"><div class="sh"><h3 id="tsh">My travels</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<dialog class="sheet" id="ts" aria-labelledby="tsh"><div class="sh"><h3 id="tsh">My travels</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="offl" id="offl"><div><b>Offline</b><span id="offs"></span></div><button class="btn" id="offb" type="button">Save Want to go</button></div>
  <div class="sb" id="tbody"></div>
  <div class="bk"><b>Backup</b><span>Save your 15,000 places, marks and searches as a file. Keep it somewhere safe, like Files or Google Drive.</span><div class="bkr"><button class="btn" id="bkDown" type="button"><svg class="i"><use href="#i-arrow-down"/></svg>Download</button><label class="btn" id="bkUpL"><svg class="i"><use href="#i-rotate-ccw"/></svg>Restore<input type="file" id="bkUp" accept="application/json,.json" hidden></label></div><p class="bkm" id="bkMsg" role="status"></p></div>
  <div class="sf"><button class="btn" id="tcopy"><svg class="i"><use href="#i-copy"/></svg>Copy my lists</button><button class="btn pri" data-close id="tshow">Done</button></div>
@@ -698,6 +732,10 @@ body.locked{overflow:hidden}
 <dialog class="sheet" id="at" aria-labelledby="ath"><div class="sh"><h3 id="ath">Add to trip</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb" id="atb"></div></dialog>
 <dialog class="sheet" id="ac" aria-labelledby="ach"><div class="sh"><h3 id="ach">Save to collection</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb" id="acb"></div></dialog>
 <dialog class="sheet" id="ck" aria-labelledby="ckh"><div class="sh"><h3 id="ckh">Country checklists</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><div class="chips" id="ckf"></div><p class="tmuted" id="cks"></p><div id="ckl" style="margin-top:12px"></div></div></dialog>
+<dialog class="sheet ex" id="exg" aria-label="Go next"><div class="sh"><h3>Go next</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><section class="gn" id="gn"><div class="sec-h"><h2>Go next</h2><p id="gns">In season now, nearest first</p></div><div class="gnl" id="gnl"></div></section></div></dialog>
+<dialog class="sheet ex" id="exl" aria-label="Long weekends"><div class="sh"><h3>Long weekends</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><section class="gn" id="lwsec"><div class="sec-h"><h2>Long weekends</h2><p>Tap one for places that fit the days and the season</p></div><div class="lws" id="lws"></div><p class="gnx">Expected Karnataka holiday dates. The official 2027 list isn't out yet, so check before booking.</p></section></div></dialog>
+<dialog class="sheet ex" id="exc" aria-label="Collections"><div class="sh"><h3>Collections</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><div class="sec-h"><p>Tap one to filter the list and the globe</p></div>
+ <div class="cols" id="cols"></div></div></dialog>
 <dialog class="sheet" id="dd" aria-labelledby="dn">
  <div class="grab"></div>
  <div class="pc" id="dpc"></div>
@@ -1182,6 +1220,45 @@ function travels(){
 $('tbody').onclick=e=>{if(e.target.closest('#otrips')){$('ts').close();openTrips();return}const b=e.target.closest('[data-l]');if(!b)return;st.l=st.l===b.dataset.l?'':b.dataset.l;apply();travels()};
 $('bt').onclick=()=>{travels();$('ts').showModal()};
 $('tcopy').onclick=async()=>{const w=P.filter(p=>marks[K(p)]==='w').map(p=>`- ${p.n}, ${p.co}`),b=P.filter(p=>marks[K(p)]==='b').map(p=>`- ${p.n}, ${p.co}`);const txt=`Want to go (${w.length})\n${w.join('\n')}\n\nBeen there (${b.length})\n${b.join('\n')}`;try{await navigator.clipboard.writeText(txt);$('tcopy').lastChild.textContent='Copied'}catch(e){$('tcopy').lastChild.textContent='Copy blocked'}setTimeout(()=>$('tcopy').lastChild.textContent='Copy my lists',1500)};
+
+/* ---------- gallery ---------- */
+let GAL={};try{GAL=JSON.parse(localStorage.getItem('atlas10k-gal')||'{}')}catch(e){}
+const galSave=()=>{const ks=Object.keys(GAL);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete GAL[k]);try{localStorage.setItem('atlas10k-gal',JSON.stringify(GAL))}catch(e){}};
+const fileKey=u=>{const m=String(u).match(/\/wikipedia\/(?:commons|en)\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);return m?decodeURIComponent(m[1]).toLowerCase():u};
+const GBAD=/logo|flag|\bmap\b|_map|icon|symbol|coat[_ ]of|locator|location|seal|emblem|blank|commons-|wikidata|stub|edit-|question|ambox|portal|disambig|pictogram|diagram|chart|signature|banner|poster|\.svg/i;
+async function gallery(p){const k=K(p);if(Array.isArray(GAL[k])&&GAL[k].length)return GAL[k];const v=await photo(p,true);if(!v||!v[0])return[];if(!v[1])return[v[0]];
+ const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=images&gimlimit=50&titles='+encodeURIComponent(v[1])+'&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1000';
+ const j=await(await fetch(u)).json();const pages=Object.values(j.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));const seen=new Set([fileKey(v[0])]),out=[v[0]];
+ for(const pg of pages){const ii=pg.imageinfo&&pg.imageinfo[0];if(!ii||!/^image\/(jpeg|webp)$/.test(ii.mime||''))continue;if(GBAD.test(pg.title||''))continue;if((ii.width||0)<800||(ii.height||0)<500)continue;const t=ii.thumburl||ii.url;const fk=fileKey(t);if(!t||seen.has(fk))continue;seen.add(fk);out.push(t);if(out.length>=8)break}
+ GAL[k]=out;galSave();return out}
+function galleryUI(p,v){const pc=$('dpc');gallery(p).then(L=>{if(cur!==p||!L||L.length<2)return;pc.querySelectorAll('.gal,.gdots,.gsrc').forEach(n=>n.remove());
+  pc.classList.add('gl');
+  pc.insertAdjacentHTML('beforeend',`<div class="gal">${L.map((u,i)=>`<div class="gs"><img src="${esc(u)}" alt="" draggable="false"${i?' loading="lazy"':''}></div>`).join('')}</div><div class="gdots">${L.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><a class="gsrc" href="https://en.wikipedia.org/wiki/${encodeURIComponent(String(v&&v[1]||p.n).replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikipedia</a>`);
+  const g=pc.querySelector('.gal'),dots=pc.querySelectorAll('.gdots i');let at=0;
+  g.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(L.length-1,Math.round(g.scrollLeft/g.clientWidth)));if(i===at)return;at=i;dots.forEach((d,n)=>d.classList.toggle('on',n===i));tintFrom(L[i],p);try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}},{passive:true})}).catch(()=>{})}
+/* ---------- shared element transition ---------- */
+let lastTap=null,lastTapT=0;
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.card,.gnr,.like button');if(el){lastTap=el;lastTapT=Date.now()}},true);
+function openP(p){const el=lastTap,ok=el&&Date.now()-lastTapT<700&&el.isConnected;lastTap=null;const dd=$('dd');
+ if(!ok||dd.open||!document.startViewTransition||reduceMotion())return openP0(p);
+ const src=el.querySelector('.cic')||el;
+ try{src.style.viewTransitionName='pl';dd.classList.add('vt');const t=document.startViewTransition(()=>{src.style.viewTransitionName='';openP0(p)});
+  const done=()=>{dd.classList.remove('vt');src.style.viewTransitionName=''};t.finished.then(done,done)}
+ catch(e){src.style.viewTransitionName='';dd.classList.remove('vt');if(!dd.open)openP0(p)}}
+/* ---------- offline ---------- */
+let OFF={};try{OFF=JSON.parse(localStorage.getItem('atlas10k-off')||'{}')}catch(e){}
+const offSave=()=>{try{localStorage.setItem('atlas10k-off',JSON.stringify(OFF))}catch(e){}};
+async function prefetchPlace(p){const k=K(p);if(!navigator.onLine)return false;try{const v=await photo(p,true);if(!v||!v[0])return false;await about(p).catch(()=>{});const L=await gallery(p);for(const u of L.slice(0,5))await fetch(u,{mode:'no-cors'}).catch(()=>{});await fetch(thumb(v[0],500),{mode:'no-cors'}).catch(()=>{});OFF[k]=1;offSave();return true}catch(e){return false}}
+function offUI(){const w=P.filter(p=>marks[K(p)]==='w'),n=w.filter(p=>OFF[K(p)]).length;$('offs').textContent=w.length?`${n} of ${w.length} Want to go places saved for flights and no signal`:'Mark places as Want to go and they are saved for offline';$('offb').disabled=!w.length||n===w.length||!navigator.onLine;$('offb').textContent=!navigator.onLine?'You are offline':n===w.length&&w.length?'All saved':'Save Want to go'}
+let offBusy=false;
+$('offb').onclick=async()=>{if(offBusy)return;offBusy=true;const w=P.filter(p=>marks[K(p)]==='w'&&!OFF[K(p)]);let done=0;const bt=$('offb');bt.disabled=true;const q=w.slice();
+ await Promise.all([0,1,2].map(async()=>{while(q.length){const p=q.shift();await prefetchPlace(p);done++;bt.textContent=`Saving ${done} of ${w.length}`}}));
+ offBusy=false;offUI();buzz()};
+$('ts').addEventListener('toggle',offUI);new MutationObserver(offUI).observe($('ts'),{attributes:true,attributeFilter:['open']});
+const netUI=()=>{$('offbadge').hidden=navigator.onLine;document.documentElement.classList.toggle('offline',!navigator.onLine);offUI()};addEventListener('online',netUI);addEventListener('offline',netUI);netUI();
+/* ---------- expandable logos ---------- */
+document.querySelectorAll('#gdock button').forEach(b=>b.onclick=()=>{const d=$(b.dataset.ex);if(!d)return;if(b.dataset.ex==='exg')try{gnRender()}catch(e){}d.removeAttribute('data-go');d.showModal();const r=d.getBoundingClientRect(),q=b.getBoundingClientRect();d.style.setProperty('--ox',(q.left+q.width/2-r.left)+'px');d.style.setProperty('--oy',(q.top+q.height/2-r.top)+'px');d.setAttribute('data-go','1');buzz()});
+document.querySelectorAll('.ex').forEach(d=>{d.addEventListener('close',()=>d.removeAttribute('data-go'));d.addEventListener('click',e=>{if(d.id!=='exg'&&e.target.closest('.col,.lw,.lws button,.lws [data-id]'))setTimeout(()=>d.close(),60)})});
 /* cinematic place page helpers */
 function tintFrom(u,p){try{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{if(cur!==p)return;const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let R=0,G=0,B=0,W=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,w=.15+sat*sat*3+(mx>60&&mx<235?.3:0);R+=r*w;G+=g*w;B+=b*w;W+=w}if(!W)return;R/=W;G/=W;B/=W;const mx=Math.max(R,G,B),mn=Math.min(R,G,B);let h=0,l=(mx+mn)/510,sat=mx===mn?0:(mx-mn)/(255-Math.abs(mx+mn-255));const dl=mx-mn;if(dl){h=mx===R?((G-B)/dl)%6:mx===G?(B-R)/dl+2:(R-G)/dl+4;h=Math.round(h*60);if(h<0)h+=360}sat=Math.max(.5,Math.min(.85,sat));l=Math.max(.58,Math.min(.68,l+.18));$('dd').style.setProperty('--tc',`hsl(${h} ${Math.round(sat*100)}% ${Math.round(l*100)}%)`)}catch(e){}};im.src=u}catch(e){}}
 {const dd=$('dd');let raf=0;dd.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;dd.style.setProperty('--sp',Math.min(1,dd.scrollTop/(innerHeight*.55)).toFixed(3))})},{passive:true});dd.addEventListener('close',()=>{dd.style.setProperty('--sp',0)})}
@@ -1233,12 +1310,12 @@ function igTags(p){
 }
 
 /* ---------- detail ---------- */
-function openP(p){
+function openP0(p){
  cur=p;
  const safe=(f)=>{try{f()}catch(err){reportErr(err)}};
  $('dic').className='cic';$('dic').innerHTML=ic(CAT[p.c][1]);$('dd').style.setProperty('--tc',p.t==='L'?'#ff7a5c':TC[p.c]);
  safe(()=>aboutUI(p));
- safe(()=>{$('dpc').classList.remove('hp');$('dpc').style.removeProperty('--ph');photo(p,true).then(v=>{if(cur!==p||!v||!v[0])return;$('dpc').classList.add('hp');tintFrom(v[0],p);$('dpc').style.setProperty('--ph',cssu(v[0]));$('dpc').querySelector('a.src')?.remove();$('dpc').insertAdjacentHTML('beforeend',`<a class="src" href="https://en.wikipedia.org/wiki/${encodeURIComponent(String(v[1]||p.n).replace(/ /g,'_'))}" target="_blank" rel="noopener" aria-label="Open on Wikipedia"></a>`)});
+ safe(()=>{$('dpc').classList.remove('hp');$('dpc').style.removeProperty('--ph');photo(p,true).then(v=>{if(cur!==p||!v||!v[0])return;$('dpc').classList.add('hp');tintFrom(v[0],p);safe(()=>galleryUI(p,v));$('dpc').style.setProperty('--ph',cssu(v[0]));$('dpc').querySelector('a.src')?.remove();$('dpc').insertAdjacentHTML('beforeend',`<a class="src" href="https://en.wikipedia.org/wiki/${encodeURIComponent(String(v[1]||p.n).replace(/ /g,'_'))}" target="_blank" rel="noopener" aria-label="Open on Wikipedia"></a>`)});
  $('dpc').innerHTML=`<svg aria-hidden="true"><defs><pattern id="pp" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><use href="#i-${CAT[p.c][1]}" x="10" y="10" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><use href="#i-${CAT[p.c][1]}" x="42" y="42" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>`;});
  $('dw').innerHTML=`${ic('map-pinned')}${esc(p.co)} · ${CONT[p.ct]}`;$('dn').textContent=p.n;$('dhk').textContent=p.h;
  $('drows').innerHTML=`<div><span>Best time</span><b>${esc(p.s)}</b></div><div><span>Type</span><b>${CAT[p.c][0]}</b></div><div><span>Tier</span><b style="color:${p.t==='L'?'var(--acc)':p.t==='I'?'var(--gold)':'inherit'}">${TIER[p.t]}</b></div>`;
@@ -1257,9 +1334,9 @@ function step(d){const L=seq();let i=L.indexOf(cur)+d;if(i<0)i=L.length-1;if(i>=
 $('dprev').onclick=()=>step(-1);$('dfwd').onclick=()=>step(1);
 $('dd').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 {let sx=0,sy=0,st0=0;const d=$('dd');d.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=d.scrollTop},{passive:true});
- d.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50&&!e.target.closest('.like,.ig')){step(dx<0?1:-1)}else if(dy>110&&st0<=0&&Math.abs(dx)<60)d.close()},{passive:true})}
+ d.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50&&!e.target.closest('.like,.ig,.gal')){step(dx<0?1:-1)}else if(dy>110&&st0<=0&&Math.abs(dx)<60)d.close()},{passive:true})}
 function marksUI(){const m=marks[K(cur)];$('mw').setAttribute('aria-pressed',m==='w');$('mb').setAttribute('aria-pressed',m==='b')}
-document.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const k=K(cur),v=b.dataset.k;if(marks[k]===v)delete marks[k];else{marks[k]=v;buzz();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}markCounts=null;save();marksUI();refreshBeen();dock();const c=document.querySelector(`.card[data-i="${cur.i}"]`);if(c)c.outerHTML=card(cur);if(st.co)head();draw();journalUI(cur)});
+document.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const k=K(cur),v=b.dataset.k;if(marks[k]===v)delete marks[k];else{marks[k]=v;if(v==='w')prefetchPlace(cur);buzz();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}markCounts=null;save();marksUI();refreshBeen();dock();const c=document.querySelector(`.card[data-i="${cur.i}"]`);if(c)c.outerHTML=card(cur);if(st.co)head();draw();journalUI(cur)});
 $('dlike').onclick=e=>{const b=e.target.closest('button');if(b)openP(P[+b.dataset.i])};
 $('dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.n+', '+cur.co);$('dcopy').lastChild.textContent='Copied'}catch(e){$('dcopy').lastChild.textContent='Copy blocked'}setTimeout(()=>$('dcopy').lastChild.textContent='Copy name',1400)};
 const surprise=()=>{const pool=F.length?F:P;openP(pool[Math.floor(Math.random()*pool.length)])};
