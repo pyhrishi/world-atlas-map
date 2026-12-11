@@ -594,6 +594,22 @@ input,select,textarea{font-size:16px!important}
 .mpers{background:var(--s2);border-radius:16px;padding:14px;margin-bottom:12px}.mpers b{font:400 22px/1.2 "Instrument Serif",serif;display:block}.mpers span{font-size:13px;color:var(--mute)}
 .mmon{display:flex;align-items:flex-end;gap:4px;height:84px;margin:8px 0 4px}.mmon button{all:unset;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;cursor:pointer;font-size:10px;color:var(--dim)}
 .mmon button i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--s3);min-height:3px}.mmon button.top i{background:var(--acc)}.mmon button.top{color:var(--ink)}
+
+/* ---- Discover feed ---- */
+#feed{margin-top:26px}.frow{margin:0 0 22px}.frow h3{margin:0 0 2px;font:400 24px/1.15 "Instrument Serif",serif}.frow p{margin:0 0 10px;color:var(--mute);font-size:13px}
+.fh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.fh .btn{min-height:36px;font-size:13px;flex:none}
+.fscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.fscroll::-webkit-scrollbar{display:none}
+.fc{all:unset;flex:none;width:150px;height:200px;border-radius:18px;position:relative;overflow:hidden;background:var(--s2) center/cover;cursor:pointer;scroll-snap-align:start;box-shadow:inset 0 -80px 60px -30px #000c}
+.fc b{position:absolute;left:10px;right:10px;bottom:26px;font:600 14px/1.2 Inter,sans-serif;color:#fff;text-shadow:0 1px 6px #000}.fc small{position:absolute;left:10px;right:10px;bottom:9px;font-size:11px;color:#d5d8dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fday{all:unset;display:block;width:100%;height:240px;border-radius:24px;position:relative;overflow:hidden;background:var(--s2) center/cover;cursor:pointer;box-shadow:inset 0 -120px 90px -40px #000d;box-sizing:border-box}
+.fday em{position:absolute;left:16px;top:14px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#0008;padding:5px 10px;border-radius:20px;font-style:normal}
+.fday b{position:absolute;left:16px;right:16px;bottom:40px;font:400 30px/1.1 "Instrument Serif",serif;color:#fff}.fday small{position:absolute;left:16px;right:16px;bottom:16px;font-size:13px;color:#e6e8ec}
+.deck{border:0;padding:0;background:#0b0c0e;color:var(--ink);width:100%;max-width:520px;height:100dvh;max-height:none;margin:0 auto}.deck::backdrop{background:#000}
+.dk{display:flex;flex-direction:column;height:100%;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}.dk header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dkc{flex:1;border-radius:26px;position:relative;overflow:hidden;background:var(--s2) center/cover;touch-action:none;box-shadow:inset 0 -200px 120px -60px #000e;transition:transform .25s}
+.dkc b{position:absolute;left:18px;right:18px;bottom:62px;font:400 36px/1.05 "Instrument Serif",serif}.dkc span{position:absolute;left:18px;right:18px;bottom:18px;font-size:14px;color:#d5d8dd;line-height:1.35}
+.dkc .tag{position:absolute;top:18px;padding:6px 14px;border:3px solid;border-radius:10px;font:700 22px Inter,sans-serif;opacity:0;transform:rotate(-12deg)}.dkw{left:18px;color:#6fd3a6;border-color:#6fd3a6}.dks{right:18px;color:#ff7a5c;border-color:#ff7a5c;transform:rotate(12deg)!important}
+.dkb{display:flex;justify-content:center;gap:14px;margin-top:14px}.dkb button{min-height:54px;min-width:92px;border-radius:30px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 </style>
 </head>
 <body>
@@ -739,6 +755,7 @@ input,select,textarea{font-size:16px!important}
 </section>
 
 <div class="wrap">
+ <div id="feed"></div>
  <div class="lhead"><div class="lhead-main"><div><h2 id="lt">All places</h2><p id="ls"></p></div><div class="view-group inline-view" role="group" aria-label="Destination layout"><button type="button" data-view="grid" aria-pressed="true">Cards</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div><div class="chips-on" id="active"></div><div class="chips csub" id="csub"></div></div>
  <div class="cband" id="cband"></div>
  <div class="qchips" id="qc"></div>
@@ -1294,14 +1311,14 @@ $('tbody').onclick=e=>{if(e.target.closest('#otrips')){$('ts').close();openTrips
 const MONN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function mineStats(){const bp=P.filter(p=>marks[K(p)]==='b'),wp=P.filter(p=>marks[K(p)]==='w');const bc=new Set(bp.map(p=>p.iso)),all=new Set(P.map(p=>p.iso));
  const conts=new Set(bp.map(p=>p.ct)),cats={};[...bp,...wp].forEach(p=>cats[p.c]=(cats[p.c]||0)+1);
- const cm=new Array(12).fill(0);wp.forEach(p=>{for(let i=0;i<12;i++)if(p.mo&(1<<i))cm[i]++});
+ const cm=new Array(12).fill(0);wp.forEach(p=>{if(p.mo===4095)return;for(let i=0;i<12;i++)if(p.mo&(1<<i))cm[i]++});
  return{bp,wp,bc,all,conts,cats,cm}}
 function mineHero(){const S=mineStats(),pct=S.all.size?S.bc.size/S.all.size:0,C=2*Math.PI*42;
  const badges=[['🌍','First place',S.bp.length>=1],['🧭','10 places',S.bp.length>=10],['🗺️','50 places',S.bp.length>=50],['🏔️','100 places',S.bp.length>=100],['🚩','5 countries',S.bc.size>=5],['✈️','10 countries',S.bc.size>=10],['🌐','25 countries',S.bc.size>=25],['🪐','3 continents',S.conts.size>=3],['🏆','5 continents',S.conts.size>=5],['👑','Legendary ×5',S.bp.filter(p=>p.t==='L').length>=5]];
  const top=Object.entries(S.cats).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const pers=top.length?`<div class="mpers"><span>Your travel personality</span><b>${top.map(t=>CAT[t[0]][0]).join(' · ')}</b><span>Most of the places you have marked are ${CAT[top[0][0]][0].toLowerCase()}.</span></div>`:'';
  const mx=Math.max(1,...S.cm),best=S.cm.indexOf(Math.max(...S.cm));
- const bm=S.wp.length?`<div class="lbl">${ic('calendar')}Best month for my list</div><div class="mmon">${S.cm.map((v,i)=>`<button data-mm="${i}" class="${v===mx&&v>0?'top':''}" aria-label="${MONN[i]}: ${v} places"><i style="height:${Math.max(4,v/mx*100)}%"></i>${MONN[i][0]}</button>`).join('')}</div><p class="tmuted">${MONN[best]} suits the most of your wish list: ${S.cm[best]} of ${S.wp.length} places are at their best. Tap a month to see them.</p>`:'';
+ const bm=S.cm.some(v=>v>0)?`<div class="lbl">${ic('calendar')}Best month for my list</div><div class="mmon">${S.cm.map((v,i)=>`<button data-mm="${i}" class="${v===mx&&v>0?'top':''}" aria-label="${MONN[i]}: ${v} places"><i style="height:${Math.max(4,v/mx*100)}%"></i>${MONN[i][0]}</button>`).join('')}</div><p class="tmuted">${MONN[best]} suits the most of your wish list: ${S.cm[best]} of your wish-list places with a set season are at their best. Tap a month to see them.</p>`:'';
  const html=`<div class="mhero"><div class="mring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--been)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><b>${Math.round(pct*100)}%</b></div><div><h4>My Earth</h4><p>${S.bc.size} of ${S.all.size} countries · ${S.conts.size} continents</p><button class="btn pri" id="mposter" type="button">${ic('arrow-down')}Make my poster</button></div></div>
  <div class="mbadges">${badges.map(b=>`<div class="mbadge${b[2]?' on':''}"><i>${b[0]}</i>${b[1]}</div>`).join('')}</div>${pers}${bm}`;
  $('tbody').insertAdjacentHTML('afterbegin',html)}
@@ -1323,6 +1340,49 @@ async function minePoster(){const S=mineStats(),W=1080,H=1350,c=document.createE
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-earth.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 document.addEventListener('click',e=>{if(e.target.closest('#mposter')){minePoster();return}
  const mm=e.target.closest('[data-mm]');if(mm){const i=+mm.dataset.mm;st.m=i;st.l='w';try{$('ts').close()}catch(_){}apply(true)}});
+
+/* ---------- Discover: Today feed, Because you marked, swipe deck ---------- */
+function seedRand(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(arr,n,rand){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function fcCard(p){return`<button class="fc" data-fi="${p.i}" aria-label="${esc(p.n)}"><b>${esc(p.n)}</b><small>${esc(p.co)} · ${esc(p.s)}</small></button>`}
+function buildFeed(){const box=$('feed');if(!box||!P.length)return;
+ const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate(),rnd=seedRand(seed),mi=d.getMonth();
+ const unmarked=P.filter(p=>!marks[K(p)]);
+ const pool=unmarked.filter(p=>p.t!=='G'||p.h.split(' ').length>=6);const day=pick(pool.length?pool:P,1,rnd)[0];
+ const bestNow=pick(unmarked.filter(p=>(p.t==='L'||p.t==='I')&&(p.mo&(1<<mi))&&p.mo!==4095),12,rnd);
+ const mk=P.filter(p=>marks[K(p)]);const cc={},cn={};mk.forEach(p=>{cc[p.c]=(cc[p.c]||0)+1;cn[p.ct]=(cn[p.ct]||0)+1});
+ const tc=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0],tn=Object.entries(cn).sort((a,b)=>b[1]-a[1])[0];
+ const because=mk.length>=3?pick(unmarked.filter(p=>p.c===tc[0]&&(p.ct===tn[0]||p.t!=='G')),12,seedRand(seed+7)):[];
+ const gems=pick(unmarked.filter(p=>p.t==='G'&&p.h.split(' ').length>=6),12,seedRand(seed+13));
+ const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ let h=`<div class="frow"><button class="fday" data-fi="${day.i}" aria-label="Place of the day: ${esc(day.n)}"><em>Place of the day</em><b>${esc(day.n)}</b><small>${esc(day.co)} · ${esc(day.h)}</small></button></div>`;
+ h+=`<div class="frow"><div class="fh"><div><h3>Swipe through places</h3><p>Right for want to go, left to skip.</p></div><button class="btn pri" id="deckGo" type="button">Start</button></div></div>`;
+ if(bestNow.length)h+=`<div class="frow"><h3>Best in ${MN[mi]}</h3><p>Famous places at their best right now.</p><div class="fscroll">${bestNow.map(fcCard).join('')}</div></div>`;
+ if(because.length)h+=`<div class="frow"><h3>Because you marked ${esc(CAT[tc[0]][0].toLowerCase())}</h3><p>More ${esc(CAT[tc[0]][0].toLowerCase())}, starting in ${esc(CONT[tn[0]])}.</p><div class="fscroll">${because.map(fcCard).join('')}</div></div>`;
+ if(gems.length)h+=`<div class="frow"><h3>Hidden gems</h3><p>Lesser-known places worth the detour.</p><div class="fscroll">${gems.map(fcCard).join('')}</div></div>`;
+ box.innerHTML=h;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=P[+e.target.dataset.fi];photo(p).then(v=>{if(v&&v[0])e.target.style.backgroundImage=`url("${thumb(v[0],e.target.classList.contains('fday')?800:400)}")`}).catch(()=>{})}),{rootMargin:'200px'});
+ box.querySelectorAll('[data-fi]').forEach(el=>io.observe(el))}
+document.addEventListener('click',e=>{const f=e.target.closest('#feed [data-fi]');if(f){openP(P[+f.dataset.fi]);return}if(e.target.closest('#deckGo'))openDeck()});
+let deckList=[],deckAt=0;
+function openDeck(){let dk=$('deck');if(!dk){dk=document.createElement('dialog');dk.id='deck';dk.className='deck';document.body.appendChild(dk);
+  dk.addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;if(b.dataset.dk==='x'){dk.close();return}deckAct(b.dataset.dk)})}
+ const rnd=seedRand(Date.now()%1e9);deckList=pick(P.filter(p=>!marks[K(p)]&&(p.t!=='G'||p.h.split(' ').length>=6)),60,rnd);deckAt=0;deckDraw();dk.showModal()}
+function deckDraw(){const dk=$('deck'),p=deckList[deckAt];
+ if(!p){dk.innerHTML=`<div class="dk"><header><b>Swipe through places</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header><div class="dkc" style="display:grid;place-items:center;text-align:center;padding:30px"><span style="position:static;font-size:16px">That's the deck. Open it again for a fresh set.</span></div></div>`;return}
+ dk.innerHTML=`<div class="dk"><header><b>${deckAt+1} of ${deckList.length}</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header>
+  <div class="dkc" id="dkc"><i class="tag dkw">WANT</i><i class="tag dks">SKIP</i><b>${esc(p.n)}</b><span>${esc(p.co)} · ${esc(p.h)}<br>Best: ${esc(p.s)}</span></div>
+  <div class="dkb"><button data-dk="s">${ic('x')}Skip</button><button data-dk="o">${ic('compass')}Open</button><button data-dk="w">${ic('heart')}Want</button></div></div>`;
+ const c=$('dkc');photo(p,true).then(v=>{if(v&&v[0]&&deckList[deckAt]===p)c.style.backgroundImage=`url("${thumb(v[0],900)}")`}).catch(()=>{});
+ let x0=0,dx=0,on=false;const tw=c.querySelector('.dkw'),ts=c.querySelector('.dks');
+ c.onpointerdown=e=>{on=true;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointermove=e=>{if(!on)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;tw.style.opacity=Math.max(0,dx/120);ts.style.opacity=Math.max(0,-dx/120)};
+ c.onpointerup=()=>{if(!on)return;on=false;c.style.transition='';if(dx>110){deckAct('w')}else if(dx<-110){deckAct('s')}else{c.style.transform='';tw.style.opacity=ts.style.opacity=0}dx=0}}
+function deckAct(a){const p=deckList[deckAt];if(!p)return;buzz();
+ if(a==='o'){$('deck').close();openP(p);return}
+ if(a==='w'){marks[K(p)]='w';save();try{marksChanged()}catch(e){}}
+ deckAt++;deckDraw()}
+(function waitFeed(){if(P.length)buildFeed();else setTimeout(waitFeed,500)})();
 $('bt').onclick=()=>{travels();$('ts').showModal()};
 $('tcopy').onclick=async()=>{const w=P.filter(p=>marks[K(p)]==='w').map(p=>`- ${p.n}, ${p.co}`),b=P.filter(p=>marks[K(p)]==='b').map(p=>`- ${p.n}, ${p.co}`);const txt=`Want to go (${w.length})\n${w.join('\n')}\n\nBeen there (${b.length})\n${b.join('\n')}`;try{await navigator.clipboard.writeText(txt);$('tcopy').lastChild.textContent='Copied'}catch(e){$('tcopy').lastChild.textContent='Copy blocked'}setTimeout(()=>$('tcopy').lastChild.textContent='Copy my lists',1500)};
 
@@ -1545,7 +1605,7 @@ function syncMarks(u){
   if(localNewer||!s.exists){dirty=true;push()}
  },()=>{});
  if(dirty)push()}
-function marksChanged(){if(!P.length)return;markCounts=null;refreshBeen();dock();draw();
+function marksChanged(){if(!P.length)return;try{buildFeed()}catch(e){}markCounts=null;refreshBeen();dock();draw();
  document.querySelectorAll('#list .card').forEach(c=>{const p=P[+c.dataset.i];if(p)c.outerHTML=card(p)});
  gnRender();if(st.co||st.col==='legend')head();if($('ck').open)ckRender();if($('dd').open&&cur)marksUI()}
 /* ================= synced personal store (home, trips, journal) ================= */
