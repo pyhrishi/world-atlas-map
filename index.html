@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131417"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="15K Places">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json">
 <title>The Great Atlas</title>
@@ -576,6 +576,10 @@ h1{font-size:clamp(46px,8vw,76px);letter-spacing:-.025em}
 .grid .card.mb:hover{opacity:1}
 @keyframes rise{from{opacity:0;translate:0 26px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
 @media(prefers-reduced-motion:reduce){.grid .card{animation:none!important}.grid .card::before{transition:none}}
+
+/* no-zoom: form controls must be 16px+ or iOS zooms on focus; block double-tap and pinch page zoom */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
 </style>
 </head>
 <body>
@@ -1705,5 +1709,6 @@ Promise.all([loadPlaces(),fetch('geo.json').then(r=>r.json()),fetch('tags.json')
 }
 }
 </script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!(e.target.closest&&e.target.closest('input,textarea,select')))e.preventDefault();_lt=n},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});</script>
 </body>
 </html>
