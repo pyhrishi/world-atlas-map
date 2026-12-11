@@ -794,13 +794,15 @@ input,select,textarea{font-size:16px!important}
 <nav class="dock" aria-label="Filters">
  <label class="sbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search places" autocomplete="off"></label>
  <button class="db" id="bf" aria-label="Filters"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span class="lb">Filters</span><span class="n" id="bfn"></span></button>
- <button class="db" id="bm" aria-label="When to go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="lb" id="bml">When</span></button>
- <button class="db" id="bd" aria-label="Discover"><svg class="i"><use href="#i-compass"/></svg><span class="lb">Discover</span></button>
+  <button class="db" id="bd" aria-label="Discover"><svg class="i"><use href="#i-compass"/></svg><span class="lb" id="bdl">Discover</span></button>
  <button class="db" id="bt" aria-label="My travels"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span class="lb">Mine</span><span class="n" id="btn"></span></button>
  <button class="db" id="br" aria-label="Surprise me"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shuffle"/></svg></button>
 </nav>
 
-<dialog class="sheet" id="dsc" aria-labelledby="dsch"><div class="sh"><h3 id="dsch">Discover</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb" id="dscb"></div></dialog>
+<dialog class="sheet" id="dsc" aria-labelledby="dsch"><div class="sh"><h3 id="dsch">Discover</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><div id="dscw"><p style="margin:0;color:var(--mute);font-size:14px">Pick a month to see places at their best then, or just browse below.</p>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Month</div><div class="months" id="mm"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>Only</div><div class="chips" id="mwl"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>Travel time from <span id="mhome">home</span></div><div class="chips" id="mfl"></div></div><div id="dscb"></div></div><div class="sf"><button class="btn" id="mclear">Any time</button><button class="btn pri" data-close id="mshow">Show places</button></div></dialog>
 <dialog class="sheet" id="fs" aria-labelledby="fsh"><div class="sh"><h3 id="fsh" tabindex="-1" autofocus>Filters</h3><select class="sort-select filter-sort" id="sortPlaces" aria-label="Sort destinations"><option value="recommended">Recommended</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="tier">Tier first</option><option value="near">Nearest first</option></select><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
  <div class="sb">
   <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-map-pinned"/></svg>Country</div><button class="crow2" id="fco"><b id="fcon">Any country</b><span>Change ›</span></button>
@@ -814,13 +816,6 @@ input,select,textarea{font-size:16px!important}
  <div class="sf"><button class="btn" id="freset"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>Reset</button><button class="btn pri" data-close id="fshow">Show places</button></div>
 </dialog>
 
-<dialog class="sheet" id="ms" aria-labelledby="msh"><div class="sh"><h3 id="msh">When are you going?</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
- <div class="sb"><p style="margin:0;color:var(--mute);font-size:14px">Pick a month to see places at their best then. The globe lights up where it's in season.</p>
-  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Month</div><div class="months" id="mm"></div>
-  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>Only</div><div class="chips" id="mwl"></div>
-  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>Travel time from <span id="mhome">home</span></div><div class="chips" id="mfl"></div></div>
- <div class="sf"><button class="btn" id="mclear">Any time</button><button class="btn pri" data-close id="mshow">Show places</button></div>
-</dialog>
 
 <dialog class="sheet" id="ts" aria-labelledby="tsh"><div class="sh"><h3 id="tsh">My travels</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="offl" id="offl"><div><b>Offline</b><span id="offs"></span></div><button class="btn" id="offb" type="button">Save Want to go</button></div>
  <div class="sb" id="tbody"></div>
@@ -1016,7 +1011,7 @@ $('cband').addEventListener('click',e=>{const b=e.target.closest('[data-ca]');if
  if(b.dataset.ca==='ren'){const n=prompt('Rename collection',c.n||'');if(n&&n.trim()){xSet('c|'+id,Object.assign({},c,{n:n.trim().slice(0,60)}));renderCols();apply()}}
  else if(confirm(`Delete “${c.n}”? The places stay in your atlas.`)){xSet('c|'+id,null);st.col='';renderCols();apply()}});
 function dock(){const n=['co','ct','c','t','l'].filter(k=>st[k]).length;$('bfn').textContent=n;$('bfn').classList.toggle('on',n>0);
- $('bml').textContent=st.m>=0?MON[st.m]:'When';$('bm').setAttribute('aria-pressed',st.m>=0);
+ $('bdl').textContent=st.m>=0?MON[st.m]:'Discover';$('bd').setAttribute('aria-pressed',st.m>=0);
  const w=Object.values(marks).length;$('btn').textContent=w;$('btn').classList.toggle('on',w>0)}
 
 /* ---------- quick chips ---------- */
@@ -1082,10 +1077,10 @@ $('hardRefresh').addEventListener('click',hardRefresh);
 if(PHOTOS&&'serviceWorker' in navigator){const reg=()=>navigator.serviceWorker.register('sw.js').catch(()=>{});document.readyState==='complete'?reg():addEventListener('load',reg)}
 {const o=document.createElement('div');o.className='off';o.textContent='Offline · using saved data';document.body.appendChild(o);const u=()=>o.classList.toggle('on',!navigator.onLine);addEventListener('online',u);addEventListener('offline',u);u()}
 const cssu=u=>`url("${u.replace(/"/g,'%22')}")`;
-function phApply(el,p){const v=PH[K(p)];if(!v||!v[0])return;const c=el.querySelector('.cic');const w=p.t==='L'?960:p.t==='G'?330:500,u=thumb(v[0],w);
+function phApply(el,p){const v=PH[K(p)];if(!v||!v[0])return;const c=el.querySelector('.cic');const u=thumb(v[0],p.t==='G'?330:500);
  el.style.setProperty('--ph',cssu(u));
  if(c&&p.t!=='L'){c.classList.add('hp');c.style.backgroundImage=cssu(thumb(v[0],120))}
- const im=new Image();const go=()=>requestAnimationFrame(()=>el.classList.add('hp'));im.onload=go;im.onerror=()=>{if(w>500)el.style.setProperty('--ph',cssu(thumb(v[0],500)));go()};im.src=u}
+ const im=new Image();const go=()=>requestAnimationFrame(()=>el.classList.add('hp'));im.onload=go;im.onerror=go;im.src=u}
 function thumb(u,w){return /\/thumb\//.test(u)?u.replace(/\/\d+px-([^/]+)$/,'/'+w+'px-$1'):u}
 const phObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;phObs.unobserve(e.target);const el=e.target,p=P[+el.dataset.i];
  if(K(p) in PH){phApply(el,p);return}el.querySelector('.cic')?.classList.add('ld');photo(p).then(()=>{const cur=document.querySelector(`.card[data-i="${p.i}"]`);if(cur){cur.querySelector('.cic')?.classList.remove('ld');phApply(cur,p)}})}),{rootMargin:'400px'});
@@ -1325,7 +1320,7 @@ $('bf').onclick=()=>{fillFilters();$('fs').showModal()};
 $('freset').onclick=()=>{Object.assign(st,{co:'',ct:'',c:'',t:'',l:'',col:'',m:-1,fl:''});fillFilters();apply();showN()};
 function fillMonths(){$('mm').innerHTML=MON.map((m,i)=>`<button class="chip" data-m="${i}" aria-pressed="${st.m===i}">${m}</button>`).join('');chips($('mwl'),[['w','My Want list','heart']],'l');chips($('mfl'),[['3','Under 3h','plane'],['5','Under 5h','plane'],['8','Under 8h','plane'],['12','Under 12h','plane']],'fl');$('mhome').textContent=home()[0];showN()}
 $('mm').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.m=st.m===+b.dataset.m?-1:+b.dataset.m;fillMonths();apply();showN()};
-$('bm').onclick=()=>{fillMonths();$('ms').showModal()};
+
 $('mclear').onclick=()=>{st.m=-1;fillMonths();apply();showN()};
 function travels(){
  const ks=Object.entries(marks);const been=ks.filter(x=>x[1]==='b').map(x=>x[0]),want=ks.filter(x=>x[1]==='w').map(x=>x[0]);
@@ -1398,7 +1393,7 @@ function buildFeed(){const box=$('dscb');if(!box||!P.length)return;const sl=[...
  if(because.length)h+=`<div class="frow"><h2>Because you marked ${esc(CAT[tc[0]][0].toLowerCase())}</h2><p>More ${esc(CAT[tc[0]][0].toLowerCase())}, starting in ${esc(CONT[tn[0]])}.</p><div class="fscroll">${because.map(fcCard).join('')}</div></div>`;
  if(gems.length)h+=`<div class="frow"><h2>Hidden gems</h2><p>Lesser-known places worth the detour.</p><div class="fscroll">${gems.map(fcCard).join('')}</div></div>`;
  box.innerHTML=h;
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=P[+e.target.dataset.fi];photo(p,true).then(v=>{if(v&&v[0])e.target.style.backgroundImage=`url("${thumb(v[0],e.target.classList.contains('fday')?960:500)}")`}).catch(()=>{})}),{rootMargin:'200px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=P[+e.target.dataset.fi];photo(p).then(v=>{if(v&&v[0])e.target.style.backgroundImage=cssu(thumb(v[0],e.target.classList.contains('fday')?500:330))}).catch(()=>{})}),{rootMargin:'200px'});
  box.querySelectorAll('[data-fi]').forEach(el=>io.observe(el));box.querySelectorAll('.fscroll').forEach((e,i)=>{if(sl[i])e.scrollLeft=sl[i]})}
 document.addEventListener('click',e=>{const f=e.target.closest('#dscb [data-fi]');if(f){try{$('dsc').close()}catch(_){}openP(P[+f.dataset.fi]);return}if(e.target.closest('#deckGo'))openDeck()});
 let deckList=[],deckAt=0;
@@ -1410,7 +1405,7 @@ function deckDraw(){const dk=$('deck'),p=deckList[deckAt];
  dk.innerHTML=`<div class="dk"><header><b role="status" aria-live="polite">${deckAt+1} of ${deckList.length}</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header>
   <div class="dkc" id="dkc" role="group" aria-label="${esc(p.n)}, ${esc(p.co)}"><i class="tag dkw" aria-hidden="true">WANT</i><i class="tag dks" aria-hidden="true">SKIP</i><b>${esc(p.n)}</b><span>${esc(p.co)} · ${esc(p.h)}<br>Best: ${esc(p.s)}</span></div>
   <div class="dkb"><button data-dk="s">${ic('x')}Skip</button><button data-dk="o">${ic('compass')}Open</button><button data-dk="w">${ic('heart')}Want</button></div></div>`;
- const c=$('dkc');photo(p,true).then(v=>{if(v&&v[0]&&deckList[deckAt]===p)c.style.backgroundImage=`url("${thumb(v[0],960)}")`}).catch(()=>{});
+ const c=$('dkc');photo(p).then(v=>{if(v&&v[0]&&deckList[deckAt]===p)c.style.backgroundImage=cssu(thumb(v[0],500))}).catch(()=>{});
  let x0=0,dx=0,on=false;const tw=c.querySelector('.dkw'),ts=c.querySelector('.dks');
  c.onpointerdown=e=>{on=true;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
  c.onpointermove=e=>{if(!on)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;tw.style.opacity=Math.max(0,dx/120);ts.style.opacity=Math.max(0,-dx/120)};
@@ -1419,7 +1414,7 @@ function deckAct(a){const p=deckList[deckAt];if(!p)return;buzz();
  if(a==='o'){$('deck').close();openP(p);return}
  if(a==='w'){marks[K(p)]='w';save();try{marksChanged()}catch(e){}}
  deckAt++;deckDraw()}
-$('bd').onclick=()=>{buildFeed();$('dsc').showModal()};
+let dscSig='';$('bd').onclick=()=>{fillMonths();buildFeed();dscSig=[st.m,st.l,st.fl].join('|');$('dsc').showModal()};
 
 /* ---------- Mine: Want / Been lists ---------- */
 let mineTab='o',mineSort='recent',mineQ='',mineLimit=60;
@@ -1448,7 +1443,7 @@ function mineTabs(){const S=mineStats();const t=(k,l)=>`<button data-mt="${k}" a
  const bar=`<div class="mtabs" role="tablist">${t('o','Overview')}${t('w','Want · '+S.wp.length)}${t('b','Been · '+S.bp.length)}</div>`;
  if(mineTab==='o'){$('tbody').insertAdjacentHTML('afterbegin',bar);return}
  $('tbody').innerHTML=bar+`<div id="mlist">${mineListHtml(mineTab)}</div>`;mineThumbs()}
-function mineThumbs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=P[+e.target.dataset.mth];photo(p,true).then(v=>{if(v&&v[0])e.target.style.backgroundImage=cssu(thumb(v[0],120))}).catch(()=>{})}),{root:null,rootMargin:'300px'});
+function mineThumbs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=P[+e.target.dataset.mth];photo(p).then(v=>{if(v&&v[0])e.target.style.backgroundImage=cssu(thumb(v[0],120))}).catch(()=>{})}),{root:null,rootMargin:'300px'});
  document.querySelectorAll('#mlist [data-mth]').forEach(el=>io.observe(el))}
 function mineRefresh(){const m=$('mlist');if(!m)return;const had=document.activeElement&&document.activeElement.id==='mq';m.innerHTML=mineListHtml(mineTab);mineThumbs();if(had){const i=$('mq');i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}}}
 document.addEventListener('click',e=>{if(!$('ts').open)return;
@@ -1512,7 +1507,7 @@ moodUpdate();setInterval(moodUpdate,600000);
 function tintFrom(u,p){try{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{if(cur!==p)return;const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let R=0,G=0,B=0,W=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0,w=.15+sat*sat*3+(mx>60&&mx<235?.3:0);R+=r*w;G+=g*w;B+=b*w;W+=w}if(!W)return;R/=W;G/=W;B/=W;const mx=Math.max(R,G,B),mn=Math.min(R,G,B);let h=0,l=(mx+mn)/510,sat=mx===mn?0:(mx-mn)/(255-Math.abs(mx+mn-255));const dl=mx-mn;if(dl){h=mx===R?((G-B)/dl)%6:mx===G?(B-R)/dl+2:(R-G)/dl+4;h=Math.round(h*60);if(h<0)h+=360}sat=Math.max(.5,Math.min(.85,sat));l=Math.max(.58,Math.min(.68,l+.18));$('dd').style.setProperty('--tc',`hsl(${h} ${Math.round(sat*100)}% ${Math.round(l*100)}%)`)}catch(e){}};im.src=thumb(u,60)}catch(e){}}
 {const dd=$('dd');let raf=0;dd.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;dd.style.setProperty('--sp',Math.min(1,dd.scrollTop/(innerHeight*.55)).toFixed(3))})},{passive:true});dd.addEventListener('close',()=>{dd.style.setProperty('--sp',0)})}
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
-$('fs').addEventListener('close',()=>apply(true));$('ms').addEventListener('close',()=>apply(true));
+$('fs').addEventListener('close',()=>apply(true));$('dsc').addEventListener('close',()=>{const sig=[st.m,st.l,st.fl].join('|');if(sig!==dscSig)apply(true)});
 
 
 /* ---------- country picker ---------- */
