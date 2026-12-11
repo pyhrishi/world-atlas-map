@@ -1405,7 +1405,7 @@ function deckDraw(){const dk=$('deck'),p=deckList[deckAt];
  dk.innerHTML=`<div class="dk"><header><b role="status" aria-live="polite">${deckAt+1} of ${deckList.length}</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header>
   <div class="dkc" id="dkc" role="group" aria-label="${esc(p.n)}, ${esc(p.co)}"><i class="tag dkw" aria-hidden="true">WANT</i><i class="tag dks" aria-hidden="true">SKIP</i><b>${esc(p.n)}</b><span>${esc(p.co)} · ${esc(p.h)}<br>Best: ${esc(p.s)}</span></div>
   <div class="dkb"><button data-dk="s">${ic('x')}Skip</button><button data-dk="o">${ic('compass')}Open</button><button data-dk="w">${ic('heart')}Want</button></div></div>`;
- const c=$('dkc');photo(p).then(v=>{if(v&&v[0]&&deckList[deckAt]===p)c.style.backgroundImage=cssu(thumb(v[0],500))}).catch(()=>{});
+ const c=$('dkc');photo(p,true).then(v=>{if(v&&v[0]&&deckList[deckAt]===p)c.style.backgroundImage=cssu(thumb(v[0],500))}).catch(()=>{});[1,2].forEach(n=>{const q=deckList[deckAt+n];if(q)photo(q,true).catch(()=>{})});
  let x0=0,dx=0,on=false;const tw=c.querySelector('.dkw'),ts=c.querySelector('.dks');
  c.onpointerdown=e=>{on=true;x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
  c.onpointermove=e=>{if(!on)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;tw.style.opacity=Math.max(0,dx/120);ts.style.opacity=Math.max(0,-dx/120)};
