@@ -595,6 +595,7 @@ input,select,textarea{font-size:16px!important}
 .mmon{display:flex;align-items:flex-end;gap:4px;height:84px;margin:8px 0 4px}.mmon button{all:unset;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;cursor:pointer;font-size:10px;color:var(--dim)}
 .mmon button i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--s3);min-height:3px}.mmon button.top i{background:var(--acc)}.mmon button.top{color:var(--ink)}
 
+#list{overflow-anchor:none}
 /* ---- Discover feed ---- */
 #feed{margin-top:26px}.frow{margin:0 0 22px}.frow h3{margin:0 0 2px;font:400 24px/1.15 "Instrument Serif",serif}.frow p{margin:0 0 10px;color:var(--mute);font-size:13px}
 .fh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.fh .btn{min-height:36px;font-size:13px;flex:none}
@@ -1125,6 +1126,19 @@ function card(p){const m=marks[K(p)];
  const sb=MON.map((_,k)=>`<i class="${(p.mo>>k)&1?'on':''}${k===NOW?' now':''}"></i>`).join('');
  return `<button class="card t${p.t}${m==='b'?' mb':''}" data-i="${p.i}" style="--tc:${TC[p.c]}">${cic(p.c)}<span><span class="t"><span>${esc(p.n)}</span><span class="st">${m==='w'?`<span class="w">${ic('heart')}</span>`:''}${m==='b'?`<span class="b">${ic('circle-check')}</span>`:''}</span></span><span class="h" style="display:block">${esc(p.h)}</span><span class="meta">${p.t!=='G'?`<span class="badge b${p.t}">${TIER[p.t]}</span>`:''}<span class="sbar" title="Best months: ${esc(p.s)}" aria-label="Best: ${esc(p.s)}">${sb}</span><span>${esc(p.s)}</span></span></span></button>`}
 const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mo.unobserve(e.target);renderMore()}}),{rootMargin:'800px'});
+
+/* Keep the DOM small: thousands of cards with photos crash phones. Drop the oldest cards once past the cap. */
+const MAXC=450,KEEPC=300;
+function trimList(){const list=$('list');const cards=list.querySelectorAll('.card');if(cards.length<=MAXC)return;
+ const drop=cards.length-KEEPC,keep=cards[drop],before=keep.getBoundingClientRect().top;
+ for(let i=0;i<drop;i++){try{phObs.unobserve(cards[i])}catch(e){}cards[i].remove()}
+ list.querySelectorAll('.grid,.list-view').forEach(g=>{if(!g.children.length)g.closest('.country')?.remove()});
+ list.querySelectorAll('.country').forEach(c=>{if(!c.querySelector('.card'))c.remove()});
+ winStart+=drop;
+ let eb=list.querySelector('.more.earlier');
+ if(!eb){list.insertAdjacentHTML('afterbegin','<button class="more earlier"></button>');eb=list.querySelector('.more.earlier')}
+ eb.textContent='Show earlier places · '+winStart.toLocaleString();
+ const after=keep.getBoundingClientRect().top;if(after!==before)window.scrollBy(0,after-before)}
 function renderMore(){
  const list=$('list');
  if(!F.length){list.innerHTML=`<div class="empty"><span class="ei">${ic('compass')}</span><b>Nothing matches yet</b><span>Try removing a filter or two.</span><button id="clearAll">Clear all filters</button></div>`;return}
@@ -1133,7 +1147,7 @@ function renderMore(){
  if(shown>winStart&&next.length&&next[0].co===F[shown-1].co&&list.querySelector('.grid,.list-view')){const gs=list.querySelectorAll('.grid,.list-view');while(k<next.length&&next[k].co===next[0].co)k++;gs[gs.length-1].insertAdjacentHTML('beforeend',next.slice(0,k).map(card).join(''))}
  let html='',buf=[];const flush=()=>{if(!buf.length)return;const co=buf[0].co,tot=countryTotals.get(co)||0;html+=`<section class="country" data-ct="${buf[0].ct}">${st.co?'':`<h3 class="country-head">${esc(co)} <small>${tot.toLocaleString()} places · ${CONT[buf[0].ct]}</small></h3>`}<div class="${viewMode==='list'?'list-view':'grid'}">${buf.map(card).join('')}</div></section>`;buf=[]};
  next.slice(k).forEach(p=>{if(buf.length&&p.co!==buf[0].co)flush();buf.push(p)});flush();
- list.insertAdjacentHTML('beforeend',html);shown+=next.length;
+ list.insertAdjacentHTML('beforeend',html);shown+=next.length;trimList();
  if(shown<F.length){list.insertAdjacentHTML('beforeend',`<button class="more">Show more · ${(F.length-shown).toLocaleString()} left</button>`);mo.observe(list.querySelector('.more:not(.earlier)'))}
 }
 $('list').addEventListener('click',e=>{if(e.target.closest('.earlier')){winStart=0;shown=0;$('list').innerHTML='';renderMore();$('lt').scrollIntoView();return}const m=e.target.closest('.more');if(m){mo.unobserve(m);renderMore();return}const c=e.target.closest('.card');if(c)openP(P[+c.dataset.i])});
