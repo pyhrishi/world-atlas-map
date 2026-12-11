@@ -19,7 +19,7 @@
    COLOUR graphite greys, one coral accent for selection and Legendary, mint for places you've been
    TYPE Instrument Serif display + Inter
    LAYOUT globe hero with title in its corner, collections row, list; controls in a dock pinned to the bottom */
-:root{color-scheme:dark;--bg:#131417;--s1:#1a1c20;--s2:#212429;--s3:#2a2e34;--line:#30343b;--ink:#eceef1;--mute:#9aa1ab;--dim:#6d747e;--acc:#ff7a5c;--been:#6fd3a6;--gold:#e9c46a;--r:18px}
+:root{color-scheme:dark;--bg:#131417;--s1:#1a1c20;--s2:#212429;--s3:#2a2e34;--line:#30343b;--ink:#eceef1;--mute:#9aa1ab;--dim:#8d949e;--acc:#ff7a5c;--been:#6fd3a6;--gold:#e9c46a;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -597,7 +597,7 @@ input,select,textarea{font-size:16px!important}
 
 #list{overflow-anchor:none}
 /* ---- Discover feed ---- */
-#feed{margin-top:26px}.frow{margin:0 0 22px}.frow h3{margin:0 0 2px;font:400 24px/1.15 "Instrument Serif",serif}.frow p{margin:0 0 10px;color:var(--mute);font-size:13px}
+#feed{margin-top:26px}.frow{margin:0 0 22px}.frow h2{margin:0 0 2px;font:400 24px/1.15 "Instrument Serif",serif}.frow p{margin:0 0 10px;color:var(--mute);font-size:13px}
 .fh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.fh .btn{min-height:36px;font-size:13px;flex:none}
 .fscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.fscroll::-webkit-scrollbar{display:none}
 .fc{all:unset;flex:none;width:150px;height:200px;border-radius:18px;position:relative;overflow:hidden;background:var(--s2) center/cover;cursor:pointer;scroll-snap-align:start;box-shadow:inset 0 -80px 60px -30px #000c}
@@ -611,6 +611,12 @@ input,select,textarea{font-size:16px!important}
 .dkc b{position:absolute;left:18px;right:18px;bottom:62px;font:400 36px/1.05 "Instrument Serif",serif}.dkc span{position:absolute;left:18px;right:18px;bottom:18px;font-size:14px;color:#d5d8dd;line-height:1.35}
 .dkc .tag{position:absolute;top:18px;padding:6px 14px;border:3px solid;border-radius:10px;font:700 22px Inter,sans-serif;opacity:0;transform:rotate(-12deg)}.dkw{left:18px;color:#6fd3a6;border-color:#6fd3a6}.dks{right:18px;color:#ff7a5c;border-color:#ff7a5c;transform:rotate(12deg)!important}
 .dkb{display:flex;justify-content:center;gap:14px;margin-top:14px}.dkb button{min-height:54px;min-width:92px;border-radius:30px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.deck :focus-visible,.fc:focus-visible,.fday:focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.dkc{transition:none!important}.fscroll{scroll-behavior:auto}*{scroll-behavior:auto!important}}
+@media (forced-colors:active){.fc,.fday,.dkc,.mbadge,.mhero,.mpers{border:1px solid CanvasText}.mmon button i,.mring circle{forced-color-adjust:none}}
+@media (prefers-contrast:more){:root{--line:#5a6069;--mute:#b4bac3;--dim:#a4abb5}}
 </style>
 </head>
 <body>
@@ -623,9 +629,9 @@ input,select,textarea{font-size:16px!important}
   <div id="authForm" hidden style="display:flex;flex-direction:column;gap:14px">
    <label>Email<input id="aEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
    <label id="aPwL">Password<input id="aPw" type="password" autocomplete="current-password"></label>
-   <button class="btn1" id="aSignIn" type="submit"><svg class="i"><use href="#i-lock"/></svg>Sign in</button>
+   <button class="btn1" id="aSignIn" type="submit"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Sign in</button>
    <div class="or">or</div>
-   <button class="btn2" id="aMagic" type="button"><svg class="i"><use href="#i-mail"/></svg>Email me a sign-in link</button>
+   <button class="btn2" id="aMagic" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Email me a sign-in link</button>
    <button class="link" id="aForgot" type="button">Forgot password?</button>
   </div>
   <p class="msg" id="aMsg" role="status" aria-live="polite"></p>
@@ -740,104 +746,104 @@ input,select,textarea{font-size:16px!important}
   <path d="m19 12-7 7-7-7" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" />
   <path d="M12 7v5l4 2" /></symbol></svg>
-<section class="hero" id="hero">
+<section class="hero" id="hero" aria-label="Globe and overview">
  <div class="top">
   <div><div class="greet" id="greet"></div><h1>The Great Atlas<br><em>places to see on Earth</em></h1><p class="lede" id="lede">Spin the globe and tap a country. Brighter countries hold more places.</p></div>
-  <div class="top-tools"><div class="stats" id="stats"></div><button class="xpill" data-ex="exg" type="button" aria-label="Go next"><svg class="i"><use href="#i-compass"/></svg>Go next</button><button class="xpill" data-ex="exc" type="button" aria-label="Collections"><svg class="i"><use href="#i-layers"/></svg>Collections</button><button class="refresh-btn" id="hardRefresh" type="button" aria-label="Clear app cache and refresh" title="Clear app cache and refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg></button><button class="refresh-btn" id="signOut" type="button" aria-label="Sign out" title="Sign out"><svg class="i"><use href="#i-log-out"/></svg></button></div>
+  <div class="top-tools"><div class="stats" id="stats"></div><button class="xpill" data-ex="exg" type="button" aria-label="Go next"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>Go next</button><button class="xpill" data-ex="exc" type="button" aria-label="Collections"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Collections</button><button class="refresh-btn" id="hardRefresh" type="button" aria-label="Clear app cache and refresh" title="Clear app cache and refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg></button><button class="refresh-btn" id="signOut" type="button" aria-label="Sign out" title="Sign out"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-log-out"/></svg></button></div>
  </div>
  <div class="globe" id="gwrap"><canvas id="globe" aria-label="Interactive globe. Drag to spin, tap a country to filter."></canvas><div class="tip" id="tip"></div>
-    <div class="gctl"><button id="zin" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><button id="greset" aria-label="Reset globe"><svg class="i"><use href="#i-rotate-ccw"/></svg></button></div>
+    <div class="gctl"><button id="zin" aria-label="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button><button id="greset" aria-label="Reset globe"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg></button></div>
  </div>
  <div class="under">
-  <div class="pill" id="pill"><svg class="i"><use href="#i-map-pinned"/></svg><b id="pn"></b><span id="pc"></span><button id="pv" aria-label="Show the list" style="background:var(--acc);color:#1a0f0c"><svg class="i"><use href="#i-arrow-down"/></svg></button><button id="px" aria-label="Clear country"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <button class="cbtn" id="cpick"><svg class="i"><use href="#i-globe"/></svg>Choose a country</button><div class="hint" id="hint"><svg class="i"><use href="#i-compass"/></svg>Drag to spin · tap a country · pinch or use + to zoom</div>
+  <div class="pill" id="pill"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-map-pinned"/></svg><b id="pn"></b><span id="pc"></span><button id="pv" aria-label="Show the list" style="background:var(--acc);color:#1a0f0c"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></button><button id="px" aria-label="Clear country"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+  <button class="cbtn" id="cpick"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>Choose a country</button><div class="hint" id="hint"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>Drag to spin · tap a country · pinch or use + to zoom</div>
   <div class="legend"><span><i style="background:#3a3e45"></i>Few places</span><span><i style="background:#d9dde3"></i>Many places</span><span><i style="background:var(--acc)"></i>Selected</span><span id="lgb" hidden><i style="background:var(--been)"></i>You've been</span></div>
  </div>
 </section>
 
 <div class="wrap">
- <div id="feed"></div>
- <div class="lhead"><div class="lhead-main"><div><h2 id="lt">All places</h2><p id="ls"></p></div><div class="view-group inline-view" role="group" aria-label="Destination layout"><button type="button" data-view="grid" aria-pressed="true">Cards</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div><div class="chips-on" id="active"></div><div class="chips csub" id="csub"></div></div>
+ <section id="feed" aria-label="Today's discoveries"></section>
+ <div class="lhead"><div class="lhead-main" role="region" aria-label="Browse places"><div><h2 id="lt">All places</h2><p id="ls"></p></div><div class="view-group inline-view" role="group" aria-label="Destination layout"><button type="button" data-view="grid" aria-pressed="true">Cards</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div><div class="chips-on" id="active"></div><div class="chips csub" id="csub"></div></div>
  <div class="cband" id="cband"></div>
  <div class="qchips" id="qc"></div>
  <main id="list"><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px"></div></main>
 </div>
 
 <div class="offbadge" id="offbadge" hidden>Offline · showing saved places</div>
-<header class="tbar" id="tbar"><button id="tback" aria-label="Back to globe"><canvas id="mini" width="68" height="68"></canvas><span style="display:block"><b id="tbt">All places</b><span id="tbs"></span></span></button></header>
+<header class="tbar" id="tbar"><button id="tback"><span class="sr">Back to globe: </span><canvas id="mini" width="68" height="68"></canvas><span style="display:block"><b id="tbt">All places</b><span id="tbs"></span></span></button></header>
 <div class="sug" id="sug" role="listbox"></div>
 <div class="qa" id="qa"></div>
 <nav class="rail" id="rail" aria-label="Jump to continent"></nav>
-<button class="up" id="up" aria-label="Back to globe"><svg class="i"><use href="#i-globe"/></svg></button>
+<button class="up" id="up" aria-label="Back to globe"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></button>
 <nav class="dock" aria-label="Filters">
- <label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search places" autocomplete="off"></label>
- <button class="db" id="bf" aria-label="Filters"><svg class="i"><use href="#i-sliders-horizontal"/></svg><span class="lb">Filters</span><span class="n" id="bfn"></span></button>
- <button class="db" id="bm" aria-label="When to go"><svg class="i"><use href="#i-calendar"/></svg><span class="lb" id="bml">When</span></button>
- <button class="db" id="bt" aria-label="My travels"><svg class="i"><use href="#i-heart"/></svg><span class="lb">Mine</span><span class="n" id="btn"></span></button>
- <button class="db" id="br" aria-label="Surprise me"><svg class="i"><use href="#i-shuffle"/></svg></button>
+ <label class="sbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search places" autocomplete="off"></label>
+ <button class="db" id="bf" aria-label="Filters"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span class="lb">Filters</span><span class="n" id="bfn"></span></button>
+ <button class="db" id="bm" aria-label="When to go"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span class="lb" id="bml">When</span></button>
+ <button class="db" id="bt" aria-label="My travels"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span class="lb">Mine</span><span class="n" id="btn"></span></button>
+ <button class="db" id="br" aria-label="Surprise me"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shuffle"/></svg></button>
 </nav>
 
-<dialog class="sheet" id="fs" aria-labelledby="fsh"><div class="sh"><h3 id="fsh" tabindex="-1" autofocus>Filters</h3><select class="sort-select filter-sort" id="sortPlaces" aria-label="Sort destinations"><option value="recommended">Recommended</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="tier">Tier first</option><option value="near">Nearest first</option></select><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<dialog class="sheet" id="fs" aria-labelledby="fsh"><div class="sh"><h3 id="fsh" tabindex="-1" autofocus>Filters</h3><select class="sort-select filter-sort" id="sortPlaces" aria-label="Sort destinations"><option value="recommended">Recommended</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="tier">Tier first</option><option value="near">Nearest first</option></select><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
  <div class="sb">
-  <div class="lbl"><svg class="i"><use href="#i-map-pinned"/></svg>Country</div><button class="crow2" id="fco"><b id="fcon">Any country</b><span>Change ›</span></button>
-  <div class="lbl"><svg class="i"><use href="#i-house"/></svg>Travelling from</div><select class="hsel" id="fhome" aria-label="Home city"></select>
-  <div class="lbl"><svg class="i"><use href="#i-plane"/></svg>Travel time from home</div><div class="chips" id="ffl"></div>
-  <div class="lbl"><svg class="i"><use href="#i-globe"/></svg>Continent</div><div class="chips" id="fct"></div>
-  <div class="lbl"><svg class="i"><use href="#i-layers"/></svg>Type of place</div><div class="chips" id="fc"></div>
-  <div class="lbl"><svg class="i"><use href="#i-crown"/></svg>Tier</div><div class="chips" id="ft"></div>
-  <div class="lbl"><svg class="i"><use href="#i-heart"/></svg>My lists</div><div class="chips" id="fl"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-map-pinned"/></svg>Country</div><button class="crow2" id="fco"><b id="fcon">Any country</b><span>Change ›</span></button>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-house"/></svg>Travelling from</div><select class="hsel" id="fhome" aria-label="Home city"></select>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>Travel time from home</div><div class="chips" id="ffl"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>Continent</div><div class="chips" id="fct"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Type of place</div><div class="chips" id="fc"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-crown"/></svg>Tier</div><div class="chips" id="ft"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>My lists</div><div class="chips" id="fl"></div>
  </div>
- <div class="sf"><button class="btn" id="freset"><svg class="i"><use href="#i-rotate-ccw"/></svg>Reset</button><button class="btn pri" data-close id="fshow">Show places</button></div>
+ <div class="sf"><button class="btn" id="freset"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>Reset</button><button class="btn pri" data-close id="fshow">Show places</button></div>
 </dialog>
 
-<dialog class="sheet" id="ms" aria-labelledby="msh"><div class="sh"><h3 id="msh">When are you going?</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<dialog class="sheet" id="ms" aria-labelledby="msh"><div class="sh"><h3 id="msh">When are you going?</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
  <div class="sb"><p style="margin:0;color:var(--mute);font-size:14px">Pick a month to see places at their best then. The globe lights up where it's in season.</p>
-  <div class="lbl"><svg class="i"><use href="#i-calendar"/></svg>Month</div><div class="months" id="mm"></div>
-  <div class="lbl"><svg class="i"><use href="#i-heart"/></svg>Only</div><div class="chips" id="mwl"></div>
-  <div class="lbl"><svg class="i"><use href="#i-plane"/></svg>Travel time from <span id="mhome">home</span></div><div class="chips" id="mfl"></div></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Month</div><div class="months" id="mm"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>Only</div><div class="chips" id="mwl"></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>Travel time from <span id="mhome">home</span></div><div class="chips" id="mfl"></div></div>
  <div class="sf"><button class="btn" id="mclear">Any time</button><button class="btn pri" data-close id="mshow">Show places</button></div>
 </dialog>
 
-<dialog class="sheet" id="ts" aria-labelledby="tsh"><div class="sh"><h3 id="tsh">My travels</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="offl" id="offl"><div><b>Offline</b><span id="offs"></span></div><button class="btn" id="offb" type="button">Save Want to go</button></div>
+<dialog class="sheet" id="ts" aria-labelledby="tsh"><div class="sh"><h3 id="tsh">My travels</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="offl" id="offl"><div><b>Offline</b><span id="offs"></span></div><button class="btn" id="offb" type="button">Save Want to go</button></div>
  <div class="sb" id="tbody"></div>
- <div class="bk"><b>Backup</b><span>Save all your places, marks and searches as a file. Keep it somewhere safe, like Files or Google Drive.</span><div class="bkr"><button class="btn" id="bkDown" type="button"><svg class="i"><use href="#i-arrow-down"/></svg>Download</button><label class="btn" id="bkUpL"><svg class="i"><use href="#i-rotate-ccw"/></svg>Restore<input type="file" id="bkUp" accept="application/json,.json" hidden></label></div><p class="bkm" id="bkMsg" role="status"></p></div>
- <div class="sf"><button class="btn" id="tcopy"><svg class="i"><use href="#i-copy"/></svg>Copy my lists</button><button class="btn pri" data-close id="tshow">Done</button></div>
+ <div class="bk"><b>Backup</b><span>Save all your places, marks and searches as a file. Keep it somewhere safe, like Files or Google Drive.</span><div class="bkr"><button class="btn" id="bkDown" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg>Download</button><label class="btn" id="bkUpL"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>Restore<input type="file" id="bkUp" accept="application/json,.json" hidden></label></div><p class="bkm" id="bkMsg" role="status"></p></div>
+ <div class="sf"><button class="btn" id="tcopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy my lists</button><button class="btn pri" data-close id="tshow">Done</button></div>
 </dialog>
 
-<dialog class="sheet" id="cs" aria-labelledby="csh"><div class="sh"><h3 id="csh">Choose a country</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
- <div class="sb"><label class="csearch"><svg class="i"><use href="#i-search"/></svg><input id="cq" type="search" placeholder="Search country or territory" autocomplete="off"></label><div class="cfilter" id="cfilter" aria-label="Filter by continent"></div><div class="cmeta"><span id="csummary">Browse countries and territories</span><button class="csort" id="csort" type="button">Sort: Most places ↓</button></div><div class="clist" id="clist"></div></div>
+<dialog class="sheet" id="cs" aria-labelledby="csh"><div class="sh"><h3 id="csh">Choose a country</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+ <div class="sb"><label class="csearch"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="cq" type="search" placeholder="Search country or territory" autocomplete="off"></label><div class="cfilter" id="cfilter" aria-label="Filter by continent"></div><div class="cmeta"><span id="csummary">Browse countries and territories</span><button class="csort" id="csort" type="button">Sort: Most places ↓</button></div><div class="clist" id="clist"></div></div>
  <div class="sf"><button class="btn" id="cany">Any country</button></div>
 </dialog>
-<dialog class="sheet" id="tp" aria-labelledby="tph"><div class="sh"><h3 id="tph">My trips</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb" id="tpb"></div></dialog>
-<dialog class="sheet" id="at" aria-labelledby="ath"><div class="sh"><h3 id="ath">Add to trip</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb" id="atb"></div></dialog>
-<dialog class="sheet" id="ac" aria-labelledby="ach"><div class="sh"><h3 id="ach">Save to collection</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb" id="acb"></div></dialog>
-<dialog class="sheet" id="ck" aria-labelledby="ckh"><div class="sh"><h3 id="ckh">Country checklists</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><div class="chips" id="ckf"></div><p class="tmuted" id="cks"></p><div id="ckl" style="margin-top:12px"></div></div></dialog>
-<dialog class="sheet ex" id="exg" aria-label="Go next"><div class="sh"><h3>Go next</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><section class="gn" id="gn"><div class="sec-h"><h2>Go next</h2><p id="gns">In season now, nearest first</p></div><div class="gnl" id="gnl"></div></section></div></dialog>
-<dialog class="sheet ex" id="exl" aria-label="Long weekends"><div class="sh"><h3>Long weekends</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><section class="gn" id="lwsec"><div class="sec-h"><h2>Long weekends</h2><p>Tap one for places that fit the days and the season</p></div><div class="lws" id="lws"></div><p class="gnx">Expected Karnataka holiday dates. The official 2027 list isn't out yet, so check before booking.</p></section></div></dialog>
-<dialog class="sheet ex" id="exc" aria-label="Collections"><div class="sh"><h3>Collections</h3><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sb"><div class="sec-h"><p>Tap one to filter the list and the globe</p></div>
+<dialog class="sheet" id="tp" aria-labelledby="tph"><div class="sh"><h3 id="tph">My trips</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb" id="tpb"></div></dialog>
+<dialog class="sheet" id="at" aria-labelledby="ath"><div class="sh"><h3 id="ath">Add to trip</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb" id="atb"></div></dialog>
+<dialog class="sheet" id="ac" aria-labelledby="ach"><div class="sh"><h3 id="ach">Save to collection</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb" id="acb"></div></dialog>
+<dialog class="sheet" id="ck" aria-labelledby="ckh"><div class="sh"><h3 id="ckh">Country checklists</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb"><div class="chips" id="ckf"></div><p class="tmuted" id="cks"></p><div id="ckl" style="margin-top:12px"></div></div></dialog>
+<dialog class="sheet ex" id="exg" aria-label="Go next"><div class="sh"><h3>Go next</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb"><section class="gn" id="gn"><div class="sec-h"><h2>Go next</h2><p id="gns">In season now, nearest first</p></div><div class="gnl" id="gnl"></div></section></div></dialog>
+<dialog class="sheet ex" id="exl" aria-label="Long weekends"><div class="sh"><h3>Long weekends</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb"><section class="gn" id="lwsec"><div class="sec-h"><h2>Long weekends</h2><p>Tap one for places that fit the days and the season</p></div><div class="lws" id="lws"></div><p class="gnx">Expected Karnataka holiday dates. The official 2027 list isn't out yet, so check before booking.</p></section></div></dialog>
+<dialog class="sheet ex" id="exc" aria-label="Collections"><div class="sh"><h3>Collections</h3><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sb"><div class="sec-h"><p>Tap one to filter the list and the globe</p></div>
  <div class="cols" id="cols"></div></div></dialog>
 <dialog class="sheet" id="dd" aria-labelledby="dn">
  <div class="grab"></div>
  <div class="pc" id="dpc"></div>
- <div class="dh"><div class="cic" id="dic"></div><div><div class="where" id="dw"></div><h3 id="dn"></h3></div><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div class="dh"><div class="cic" id="dic"></div><div><div class="where" id="dw"></div><h3 id="dn"></h3></div><button class="x" data-close aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
  <div class="dbody">
   <p class="hook" id="dhk"></p>
   <div class="wk" id="dwk"></div>
   <div class="rows" id="drows"></div>
   <div class="from" id="dfrom"></div>
   <div class="links">
-   <a id="lm" target="_blank" rel="noopener"><svg class="i"><use href="#i-map-pinned"/></svg><span>Google Maps</span></a>
-   <a id="le" target="_blank" rel="noopener"><svg class="i"><use href="#i-earth"/></svg><span>Google Earth</span></a>
-   <a id="li" target="_blank" rel="noopener"><svg class="i"><use href="#i-camera"/></svg><span>Instagram</span></a>
-   <a id="ly" target="_blank" rel="noopener"><svg class="i"><use href="#i-youtube"/></svg><span>YouTube</span></a>
+   <a id="lm" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-map-pinned"/></svg><span>Google Maps</span></a>
+   <a id="le" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-earth"/></svg><span>Google Earth</span></a>
+   <a id="li" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><span>Instagram</span></a>
+   <a id="ly" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span>YouTube</span></a>
   </div>
   <div class="ig" id="dig"></div>
-  <div class="marks"><button class="mk" data-k="w" id="mw"><svg class="i"><use href="#i-heart"/></svg>Want to go</button><button class="mk" data-k="b" id="mb"><svg class="i"><use href="#i-circle-check"/></svg>Been here</button></div>
-  <button class="btn addtrip" id="dtrip" type="button"><svg class="i"><use href="#i-route"/></svg>Add to trip</button><button class="btn addtrip" id="dcol" type="button"><svg class="i"><use href="#i-star"/></svg>Save to collection</button>
+  <div class="marks"><button class="mk" data-k="w" id="mw"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>Want to go</button><button class="mk" data-k="b" id="mb"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Been here</button></div>
+  <button class="btn addtrip" id="dtrip" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-route"/></svg>Add to trip</button><button class="btn addtrip" id="dcol" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Save to collection</button>
   <div class="jr" id="djr" hidden></div>
-  <div class="lbl"><svg class="i"><use href="#i-sparkles"/></svg>More like this</div><div class="like" id="dlike"></div>
-  <div class="tools"><button class="btn" id="dcopy"><svg class="i"><use href="#i-copy"/></svg>Copy name</button><button class="btn" id="dnext"><svg class="i"><use href="#i-shuffle"/></svg>Another</button></div>
-  <div class="dnav"><button id="dprev" aria-label="Previous place"><svg class="i"><use href="#i-chevron-left"/></svg></button><span id="dpos"></span><button id="dfwd" aria-label="Next place"><svg class="i"><use href="#i-chevron-right"/></svg></button></div>
+  <div class="lbl"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>More like this</div><div class="like" id="dlike"></div>
+  <div class="tools"><button class="btn" id="dcopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy name</button><button class="btn" id="dnext"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shuffle"/></svg>Another</button></div>
+  <div class="dnav"><button id="dprev" aria-label="Previous place"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button><span id="dpos"></span><button id="dfwd" aria-label="Next place"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></button></div>
  </div>
 </dialog>
 
@@ -849,7 +855,7 @@ input,select,textarea{font-size:16px!important}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=(n,cls='i')=>`<svg class="${cls}"><use href="#i-${n}"/></svg>`;
+const ic=(n,cls='i')=>`<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 const CAT={N:['Nature','trees'],C:['Cities & towns','building-2'],H:['Heritage','castle'],B:['Beaches & islands','palmtree'],M:['Mountains','mountain-snow'],S:['Sacred sites','sun'],L:['Landmarks & museums','landmark'],W:['Wildlife','paw-print'],X:['Experiences','ticket']};
 const CONT={AS:'Asia',EU:'Europe',NA:'North America',SA:'South America',AF:'Africa',OC:'Oceania',AN:'Antarctica'};
 const TIER={L:'Legendary',I:'Iconic',G:'Gem'};
@@ -1333,8 +1339,8 @@ function mineHero(){const S=mineStats(),pct=S.all.size?S.bc.size/S.all.size:0,C=
  const pers=top.length?`<div class="mpers"><span>Your travel personality</span><b>${top.map(t=>CAT[t[0]][0]).join(' · ')}</b><span>Most of the places you have marked are ${CAT[top[0][0]][0].toLowerCase()}.</span></div>`:'';
  const mx=Math.max(1,...S.cm),best=S.cm.indexOf(Math.max(...S.cm));
  const bm=S.cm.some(v=>v>0)?`<div class="lbl">${ic('calendar')}Best month for my list</div><div class="mmon">${S.cm.map((v,i)=>`<button data-mm="${i}" class="${v===mx&&v>0?'top':''}" aria-label="${MONN[i]}: ${v} places"><i style="height:${Math.max(4,v/mx*100)}%"></i>${MONN[i][0]}</button>`).join('')}</div><p class="tmuted">${MONN[best]} suits the most of your wish list: ${S.cm[best]} of your wish-list places with a set season are at their best. Tap a month to see them.</p>`:'';
- const html=`<div class="mhero"><div class="mring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--been)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><b>${Math.round(pct*100)}%</b></div><div><h4>My Earth</h4><p>${S.bc.size} of ${S.all.size} countries · ${S.conts.size} continents</p><button class="btn pri" id="mposter" type="button">${ic('arrow-down')}Make my poster</button></div></div>
- <div class="mbadges">${badges.map(b=>`<div class="mbadge${b[2]?' on':''}"><i>${b[0]}</i>${b[1]}</div>`).join('')}</div>${pers}${bm}`;
+ const html=`<div class="mhero"><div class="mring"><svg viewBox="0 0 100 100" role="img" aria-label="${Math.round(pct*100)} percent of countries explored"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--been)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><b>${Math.round(pct*100)}%</b></div><div><h4>My Earth</h4><p>${S.bc.size} of ${S.all.size} countries · ${S.conts.size} continents</p><button class="btn pri" id="mposter" type="button">${ic('arrow-down')}Make my poster</button></div></div>
+ <div class="mbadges" role="region" aria-label="Milestone badges" tabindex="0">${badges.map(b=>`<div class="mbadge${b[2]?' on':''}"><i>${b[0]}</i>${b[1]}</div>`).join('')}</div>${pers}${bm}`;
  $('tbody').insertAdjacentHTML('afterbegin',html)}
 async function minePoster(){const S=mineStats(),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#0f1620');gr.addColorStop(1,'#1b1226');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -1358,8 +1364,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#mposter')){minePoste
 /* ---------- Discover: Today feed, Because you marked, swipe deck ---------- */
 function seedRand(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pickN(arr,n,rand){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
-function fcCard(p){return`<button class="fc" data-fi="${p.i}" aria-label="${esc(p.n)}"><b>${esc(p.n)}</b><small>${esc(p.co)} · ${esc(p.s)}</small></button>`}
-function buildFeed(){const box=$('feed');if(!box||!P.length)return;
+function fcCard(p){return`<button class="fc" data-fi="${p.i}"><b>${esc(p.n)}</b><small>${esc(p.co)} · ${esc(p.s)}</small></button>`}
+function buildFeed(){const box=$('feed');if(!box||!P.length)return;const sl=[...box.querySelectorAll('.fscroll')].map(e=>e.scrollLeft);
  const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate(),rnd=seedRand(seed),mi=d.getMonth();
  const unmarked=P.filter(p=>!marks[K(p)]);
  const pool=unmarked.filter(p=>p.t!=='G'||p.h.split(' ').length>=6);const day=pickN(pool.length?pool:P,1,rnd)[0];
@@ -1369,23 +1375,23 @@ function buildFeed(){const box=$('feed');if(!box||!P.length)return;
  const because=mk.length>=3?pickN(unmarked.filter(p=>p.c===tc[0]&&(p.ct===tn[0]||p.t!=='G')),12,seedRand(seed+7)):[];
  const gems=pickN(unmarked.filter(p=>p.t==='G'&&p.h.split(' ').length>=6),12,seedRand(seed+13));
  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
- let h=`<div class="frow"><button class="fday" data-fi="${day.i}" aria-label="Place of the day: ${esc(day.n)}"><em>Place of the day</em><b>${esc(day.n)}</b><small>${esc(day.co)} · ${esc(day.h)}</small></button></div>`;
- h+=`<div class="frow"><div class="fh"><div><h3>Swipe through places</h3><p>Right for want to go, left to skip.</p></div><button class="btn pri" id="deckGo" type="button">Start</button></div></div>`;
- if(bestNow.length)h+=`<div class="frow"><h3>Best in ${MN[mi]}</h3><p>Famous places at their best right now.</p><div class="fscroll">${bestNow.map(fcCard).join('')}</div></div>`;
- if(because.length)h+=`<div class="frow"><h3>Because you marked ${esc(CAT[tc[0]][0].toLowerCase())}</h3><p>More ${esc(CAT[tc[0]][0].toLowerCase())}, starting in ${esc(CONT[tn[0]])}.</p><div class="fscroll">${because.map(fcCard).join('')}</div></div>`;
- if(gems.length)h+=`<div class="frow"><h3>Hidden gems</h3><p>Lesser-known places worth the detour.</p><div class="fscroll">${gems.map(fcCard).join('')}</div></div>`;
+ let h=`<div class="frow"><button class="fday" data-fi="${day.i}"><em>Place of the day</em><b>${esc(day.n)}</b><small>${esc(day.co)} · ${esc(day.h)}</small></button></div>`;
+ h+=`<div class="frow"><div class="fh"><div><h2>Swipe through places</h2><p>Right for want to go, left to skip.</p></div><button class="btn pri" id="deckGo" type="button">Start</button></div></div>`;
+ if(bestNow.length)h+=`<div class="frow"><h2>Best in ${MN[mi]}</h2><p>Famous places at their best right now.</p><div class="fscroll">${bestNow.map(fcCard).join('')}</div></div>`;
+ if(because.length)h+=`<div class="frow"><h2>Because you marked ${esc(CAT[tc[0]][0].toLowerCase())}</h2><p>More ${esc(CAT[tc[0]][0].toLowerCase())}, starting in ${esc(CONT[tn[0]])}.</p><div class="fscroll">${because.map(fcCard).join('')}</div></div>`;
+ if(gems.length)h+=`<div class="frow"><h2>Hidden gems</h2><p>Lesser-known places worth the detour.</p><div class="fscroll">${gems.map(fcCard).join('')}</div></div>`;
  box.innerHTML=h;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const p=P[+e.target.dataset.fi];photo(p).then(v=>{if(v&&v[0])e.target.style.backgroundImage=`url("${thumb(v[0],e.target.classList.contains('fday')?800:400)}")`}).catch(()=>{})}),{rootMargin:'200px'});
- box.querySelectorAll('[data-fi]').forEach(el=>io.observe(el))}
+ box.querySelectorAll('[data-fi]').forEach(el=>io.observe(el));box.querySelectorAll('.fscroll').forEach((e,i)=>{if(sl[i])e.scrollLeft=sl[i]})}
 document.addEventListener('click',e=>{const f=e.target.closest('#feed [data-fi]');if(f){openP(P[+f.dataset.fi]);return}if(e.target.closest('#deckGo'))openDeck()});
 let deckList=[],deckAt=0;
-function openDeck(){let dk=$('deck');if(!dk){dk=document.createElement('dialog');dk.id='deck';dk.className='deck';document.body.appendChild(dk);
+function openDeck(){let dk=$('deck');if(!dk){dk=document.createElement('dialog');dk.id='deck';dk.className='deck';dk.setAttribute('aria-label','Swipe through places');document.body.appendChild(dk);
   dk.addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;if(b.dataset.dk==='x'){dk.close();return}deckAct(b.dataset.dk)})}
  const rnd=seedRand(Date.now()%1e9);deckList=pickN(P.filter(p=>!marks[K(p)]&&(p.t!=='G'||p.h.split(' ').length>=6)),60,rnd);deckAt=0;deckDraw();dk.showModal()}
 function deckDraw(){const dk=$('deck'),p=deckList[deckAt];
  if(!p){dk.innerHTML=`<div class="dk"><header><b>Swipe through places</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header><div class="dkc" style="display:grid;place-items:center;text-align:center;padding:30px"><span style="position:static;font-size:16px">That's the deck. Open it again for a fresh set.</span></div></div>`;return}
- dk.innerHTML=`<div class="dk"><header><b>${deckAt+1} of ${deckList.length}</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header>
-  <div class="dkc" id="dkc"><i class="tag dkw">WANT</i><i class="tag dks">SKIP</i><b>${esc(p.n)}</b><span>${esc(p.co)} · ${esc(p.h)}<br>Best: ${esc(p.s)}</span></div>
+ dk.innerHTML=`<div class="dk"><header><b role="status" aria-live="polite">${deckAt+1} of ${deckList.length}</b><button class="x" data-dk="x" aria-label="Close">${ic('x')}</button></header>
+  <div class="dkc" id="dkc" role="group" aria-label="${esc(p.n)}, ${esc(p.co)}"><i class="tag dkw" aria-hidden="true">WANT</i><i class="tag dks" aria-hidden="true">SKIP</i><b>${esc(p.n)}</b><span>${esc(p.co)} · ${esc(p.h)}<br>Best: ${esc(p.s)}</span></div>
   <div class="dkb"><button data-dk="s">${ic('x')}Skip</button><button data-dk="o">${ic('compass')}Open</button><button data-dk="w">${ic('heart')}Want</button></div></div>`;
  const c=$('dkc');photo(p,true).then(v=>{if(v&&v[0]&&deckList[deckAt]===p)c.style.backgroundImage=`url("${thumb(v[0],900)}")`}).catch(()=>{});
  let x0=0,dx=0,on=false;const tw=c.querySelector('.dkw'),ts=c.querySelector('.dks');
@@ -1412,7 +1418,7 @@ async function gallery(p){const k=K(p);if(Array.isArray(GAL[k])&&GAL[k].length)r
  GAL[k]=out;galSave();return out}
 function galleryUI(p,v){const pc=$('dpc');gallery(p).then(L=>{if(cur!==p||!L||L.length<2)return;pc.querySelectorAll('.gal,.gdots,.gsrc').forEach(n=>n.remove());
   pc.classList.add('gl');
-  pc.insertAdjacentHTML('beforeend',`<div class="gal">${L.map((u,i)=>`<div class="gs"><img src="${esc(u)}" alt="" draggable="false"${i?' loading="lazy"':''}></div>`).join('')}</div><div class="gdots">${L.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><a class="gsrc" href="https://en.wikipedia.org/wiki/${encodeURIComponent(String(v&&v[1]||p.n).replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikipedia</a>`);
+  pc.insertAdjacentHTML('beforeend',`<div class="gal" role="group" aria-label="Photo gallery, swipe sideways" tabindex="0">${L.map((u,i)=>`<div class="gs"><img src="${esc(u)}" alt="" draggable="false"${i?' loading="lazy"':''}></div>`).join('')}</div><div class="gdots">${L.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><a class="gsrc" href="https://en.wikipedia.org/wiki/${encodeURIComponent(String(v&&v[1]||p.n).replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikipedia</a>`);
   const g=pc.querySelector('.gal'),dots=pc.querySelectorAll('.gdots i');let at=0;
   g.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(L.length-1,Math.round(g.scrollLeft/g.clientWidth)));if(i===at)return;at=i;dots.forEach((d,n)=>d.classList.toggle('on',n===i));tintFrom(L[i],p);try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}},{passive:true})}).catch(()=>{})}
 /* ---------- shared element transition ---------- */
@@ -1581,7 +1587,7 @@ async function loadPlaces(){
  if(meta.exists){const n=meta.data().chunks;const docs=await Promise.all([...Array(n)].map((_,i)=>fbDb.doc('atlas/p'+i).get()));return docs.flatMap(d=>JSON.parse(d.data().d))}
  // first sign-in: copy the list from the old public file into your private database
  const r=await fetch('places.json',{cache:'no-cache'});if(!r.ok)throw new Error('Atlas data not found in your database.');const d=await r.json();
- const parts=3,sz=Math.ceil(d.length/parts);
+ const parts=Math.max(3,Math.ceil(JSON.stringify(d).length/600000)),sz=Math.ceil(d.length/parts);
  for(let i=0;i<parts;i++)await fbDb.doc('atlas/p'+i).set({d:JSON.stringify(d.slice(i*sz,(i+1)*sz))});
  await fbDb.doc('atlas/meta').set({chunks:parts,count:d.length,at:firebase.firestore.FieldValue.serverTimestamp()});
  return d}
@@ -1807,7 +1813,7 @@ $('bkUp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{const d=JSON.parse(await f.text());if(d.app!=='10k-places'||!Array.isArray(d.places))throw new Error('This file is not a Great Atlas backup.');
   if(!confirm(`Restore this backup from ${(d.exportedAt||'').slice(0,10)}? It has ${d.places.length.toLocaleString()} places and ${Object.keys(d.marks||{}).length} marks. Marks are merged with your current ones.`))return;
   msg.textContent='Restoring…';
-  if(d.places.length&&fbDb){const parts=3,sz=Math.ceil(d.places.length/parts);for(let i=0;i<parts;i++)await fbDb.doc('atlas/p'+i).set({d:JSON.stringify(d.places.slice(i*sz,(i+1)*sz))});await fbDb.doc('atlas/meta').set({chunks:parts,count:d.places.length,at:firebase.firestore.FieldValue.serverTimestamp()})}
+  if(d.places.length&&fbDb){const parts=Math.max(3,Math.ceil(JSON.stringify(d.places).length/600000)),sz=Math.ceil(d.places.length/parts);for(let i=0;i<parts;i++)await fbDb.doc('atlas/p'+i).set({d:JSON.stringify(d.places.slice(i*sz,(i+1)*sz))});await fbDb.doc('atlas/meta').set({chunks:parts,count:d.places.length,at:firebase.firestore.FieldValue.serverTimestamp()})}
   marks=Object.assign({},d.marks||{},marks);save();
   if(d.personal&&typeof d.personal==='object'){for(const k in d.personal){const a=XS[k],b=d.personal[k];if(Array.isArray(b)&&(!a||b[1]>a[1]))XS[k]=b}try{localStorage.setItem('atlas10k-x',JSON.stringify(XS))}catch(_){}if(window.__pushX)window.__pushX()}
   if(Array.isArray(d.recent)&&!recent.length){recent=d.recent.slice(0,6);try{localStorage.setItem('atlas10k-recent',JSON.stringify(recent))}catch(_){}}
@@ -1832,6 +1838,6 @@ Promise.all([loadPlaces(),fetch('geo.json').then(r=>r.json()),fetch('tags.json')
 }
 }
 </script>
-<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!(e.target.closest&&e.target.closest('input,textarea,select')))e.preventDefault();_lt=n},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});</script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});</script>
 </body>
 </html>
