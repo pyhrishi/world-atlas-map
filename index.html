@@ -580,6 +580,20 @@ h1{font-size:clamp(46px,8vw,76px);letter-spacing:-.025em}
 /* no-zoom: form controls must be 16px+ or iOS zooms on focus; block double-tap and pinch page zoom */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 input,select,textarea{font-size:16px!important}
+
+/* ---- Mine v2 ---- */
+.mhero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#23262c,#1a1c20);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.mring{position:relative;width:96px;height:96px;flex:none}.mring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.mring b{position:absolute;inset:0;display:grid;place-items:center;font:400 28px "Instrument Serif",serif}
+.mhero h4{margin:0;font:400 26px/1.1 "Instrument Serif",serif}.mhero p{margin:4px 0 10px;color:var(--mute);font-size:13px}
+.mhero .btn{min-height:38px;font-size:13px}
+.mbadges{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.mbadges::-webkit-scrollbar{display:none}
+.mbadge{flex:none;width:92px;border-radius:16px;background:var(--s2);padding:10px 8px;text-align:center;font-size:11px;color:var(--mute);border:1px solid transparent}
+.mbadge i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:var(--s3);font-style:normal;font-size:18px;filter:grayscale(1);opacity:.5}
+.mbadge.on{color:var(--ink);border-color:#e9c46a55}.mbadge.on i{filter:none;opacity:1;background:#3a331f}
+.mpers{background:var(--s2);border-radius:16px;padding:14px;margin-bottom:12px}.mpers b{font:400 22px/1.2 "Instrument Serif",serif;display:block}.mpers span{font-size:13px;color:var(--mute)}
+.mmon{display:flex;align-items:flex-end;gap:4px;height:84px;margin:8px 0 4px}.mmon button{all:unset;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;cursor:pointer;font-size:10px;color:var(--dim)}
+.mmon button i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--s3);min-height:3px}.mmon button.top i{background:var(--acc)}.mmon button.top{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1272,8 +1286,43 @@ function travels(){
  <p class="tmuted">${geo.done?`Exact locations found for ${geo.found.toLocaleString()} of ${P.length.toLocaleString()} places. Others use their country's centre for distances.`:geo.total?`Finding exact locations… ${geo.found.toLocaleString()} of ${P.length.toLocaleString()} so far. Distances get more precise as this finishes.`:''}</p>
  <div class="lbl">${ic('layers')}Show in the list</div><div class="chips"><button class="chip" data-l="w" aria-pressed="${st.l==='w'}">${ic('heart')}Want to go · ${want.length}</button><button class="chip" data-l="b" aria-pressed="${st.l==='b'}">${ic('circle-check')}Been there · ${been.length}</button></div>
  ${!ks.length?'<p style="color:var(--mute);font-size:14px;margin:16px 0 0">Open any place and tap Want to go or Been here. Countries you have been to turn mint on the globe.</p>':''}`;
+ mineHero();
 }
 $('tbody').onclick=e=>{if(e.target.closest('#otrips')){$('ts').close();openTrips();return}const b=e.target.closest('[data-l]');if(!b)return;st.l=st.l===b.dataset.l?'':b.dataset.l;apply();travels()};
+
+/* ---------- Mine v2: hero, badges, personality, best month, poster ---------- */
+const MONN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function mineStats(){const bp=P.filter(p=>marks[K(p)]==='b'),wp=P.filter(p=>marks[K(p)]==='w');const bc=new Set(bp.map(p=>p.iso)),all=new Set(P.map(p=>p.iso));
+ const conts=new Set(bp.map(p=>p.ct)),cats={};[...bp,...wp].forEach(p=>cats[p.c]=(cats[p.c]||0)+1);
+ const cm=new Array(12).fill(0);wp.forEach(p=>{for(let i=0;i<12;i++)if(p.mo&(1<<i))cm[i]++});
+ return{bp,wp,bc,all,conts,cats,cm}}
+function mineHero(){const S=mineStats(),pct=S.all.size?S.bc.size/S.all.size:0,C=2*Math.PI*42;
+ const badges=[['🌍','First place',S.bp.length>=1],['🧭','10 places',S.bp.length>=10],['🗺️','50 places',S.bp.length>=50],['🏔️','100 places',S.bp.length>=100],['🚩','5 countries',S.bc.size>=5],['✈️','10 countries',S.bc.size>=10],['🌐','25 countries',S.bc.size>=25],['🪐','3 continents',S.conts.size>=3],['🏆','5 continents',S.conts.size>=5],['👑','Legendary ×5',S.bp.filter(p=>p.t==='L').length>=5]];
+ const top=Object.entries(S.cats).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const pers=top.length?`<div class="mpers"><span>Your travel personality</span><b>${top.map(t=>CAT[t[0]][0]).join(' · ')}</b><span>Most of the places you have marked are ${CAT[top[0][0]][0].toLowerCase()}.</span></div>`:'';
+ const mx=Math.max(1,...S.cm),best=S.cm.indexOf(Math.max(...S.cm));
+ const bm=S.wp.length?`<div class="lbl">${ic('calendar')}Best month for my list</div><div class="mmon">${S.cm.map((v,i)=>`<button data-mm="${i}" class="${v===mx&&v>0?'top':''}" aria-label="${MONN[i]}: ${v} places"><i style="height:${Math.max(4,v/mx*100)}%"></i>${MONN[i][0]}</button>`).join('')}</div><p class="tmuted">${MONN[best]} suits the most of your wish list: ${S.cm[best]} of ${S.wp.length} places are at their best. Tap a month to see them.</p>`:'';
+ const html=`<div class="mhero"><div class="mring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--s3)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--been)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><b>${Math.round(pct*100)}%</b></div><div><h4>My Earth</h4><p>${S.bc.size} of ${S.all.size} countries · ${S.conts.size} continents</p><button class="btn pri" id="mposter" type="button">${ic('arrow-down')}Make my poster</button></div></div>
+ <div class="mbadges">${badges.map(b=>`<div class="mbadge${b[2]?' on':''}"><i>${b[0]}</i>${b[1]}</div>`).join('')}</div>${pers}${bm}`;
+ $('tbody').insertAdjacentHTML('afterbegin',html)}
+async function minePoster(){const S=mineStats(),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#0f1620');gr.addColorStop(1,'#1b1226');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ for(let i=0;i<160;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.5})`;g.fillRect(Math.random()*W,Math.random()*H,2,2)}
+ g.fillStyle='#9aa1ab';g.font='500 30px Inter,sans-serif';g.fillText('THE GREAT ATLAS',80,120);
+ g.fillStyle='#eceef1';g.font='400 150px "Instrument Serif",serif';g.fillText('My Earth',80,290);
+ const pct=S.all.size?S.bc.size/S.all.size:0;g.lineWidth=26;g.strokeStyle='#2a2e34';g.beginPath();g.arc(W/2,640,200,0,Math.PI*2);g.stroke();
+ g.strokeStyle='#6fd3a6';g.lineCap='round';g.beginPath();g.arc(W/2,640,200,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);g.stroke();
+ g.fillStyle='#eceef1';g.textAlign='center';g.font='400 150px "Instrument Serif",serif';g.fillText(Math.round(pct*100)+'%',W/2,680);g.font='500 30px Inter,sans-serif';g.fillStyle='#9aa1ab';g.fillText('of the world explored',W/2,730);
+ const stats=[[S.bp.length,'places been'],[S.bc.size,'countries'],[S.conts.size,'continents'],[S.wp.length,'on my wish list']];
+ stats.forEach((s,i)=>{const x=W/8+i*W/4;g.fillStyle='#eceef1';g.font='400 84px "Instrument Serif",serif';g.fillText(String(s[0]),x,1010);g.fillStyle='#9aa1ab';g.font='500 24px Inter,sans-serif';g.fillText(s[1],x,1055)});
+ const top=Object.entries(S.cats).sort((a,b)=>b[1]-a[1]).slice(0,3).map(t=>CAT[t[0]][0]).join('  ·  ');
+ g.fillStyle='#e9c46a';g.font='500 30px Inter,sans-serif';g.fillText(top||'Start marking places',W/2,1180);
+ g.fillStyle='#6d747e';g.font='400 24px Inter,sans-serif';g.fillText(new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'}),W/2,1260);
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([blob],'my-earth.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Earth'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-earth.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.addEventListener('click',e=>{if(e.target.closest('#mposter')){minePoster();return}
+ const mm=e.target.closest('[data-mm]');if(mm){const i=+mm.dataset.mm;st.m=i;st.l='w';try{$('ts').close()}catch(_){}apply(true)}});
 $('bt').onclick=()=>{travels();$('ts').showModal()};
 $('tcopy').onclick=async()=>{const w=P.filter(p=>marks[K(p)]==='w').map(p=>`- ${p.n}, ${p.co}`),b=P.filter(p=>marks[K(p)]==='b').map(p=>`- ${p.n}, ${p.co}`);const txt=`Want to go (${w.length})\n${w.join('\n')}\n\nBeen there (${b.length})\n${b.join('\n')}`;try{await navigator.clipboard.writeText(txt);$('tcopy').lastChild.textContent='Copied'}catch(e){$('tcopy').lastChild.textContent='Copy blocked'}setTimeout(()=>$('tcopy').lastChild.textContent='Copy my lists',1500)};
 
